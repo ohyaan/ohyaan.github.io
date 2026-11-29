@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-Time Robotics: Building and Configuring a PREEMPTRT Kernel on Raspberry Pi 5. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+        <meta name="description" content="Check whether Raspberry Pi is running PREEMPT_RT, install the official RT kernel on a spare card, and compare timer wake-up latency with cyclictest.">
       
       
       
@@ -94,7 +94,7 @@
   <meta name="author" content="With Raspberry Pi Editorial Team">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta property="og:title" content="Raspberry Pi 5 PREEMPT_RT Kernel Setup - With Raspberry Pi">
-  <meta property="og:description" content="Real-Time Robotics: Building and Configuring a PREEMPTRT Kernel on Raspberry Pi 5. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+  <meta property="og:description" content="Check whether Raspberry Pi is running PREEMPT_RT, install the official RT kernel on a spare card, and compare timer wake-up latency with cyclictest.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ohyaan.github.io/tips/real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5/">
   <meta property="og:image" content="https://ohyaan.github.io/images/og/pages/tips__real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5.jpg">
@@ -106,12 +106,12 @@
     <meta property="article:published_time" content="2026-06-21">
   
   
-    <meta property="article:modified_time" content="2026-11-02">
+    <meta property="article:modified_time" content="2026-11-29">
   
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raspberry Pi 5 PREEMPT_RT Kernel Setup - With Raspberry Pi">
-  <meta name="twitter:description" content="Real-Time Robotics: Building and Configuring a PREEMPTRT Kernel on Raspberry Pi 5. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+  <meta name="twitter:description" content="Check whether Raspberry Pi is running PREEMPT_RT, install the official RT kernel on a spare card, and compare timer wake-up latency with cyclictest.">
   <meta name="twitter:image" content="https://ohyaan.github.io/images/og/pages/tips__real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5.jpg">
 
   <meta name="google-site-verification" content="google07041ecefb07f871">
@@ -132,7 +132,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Raspberry Pi 5 PREEMPT_RT Kernel Setup",
-    "description": "Real-Time Robotics: Building and Configuring a PREEMPTRT Kernel on Raspberry Pi 5. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.",
+    "description": "Check whether Raspberry Pi is running PREEMPT_RT, install the official RT kernel on a spare card, and compare timer wake-up latency with cyclictest.",
     "url": "https://ohyaan.github.io/tips/real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5/",
     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ohyaan.github.io/tips/real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5/"},
     "image": ["https://ohyaan.github.io/images/og/pages/tips__real-time_robotics__building_and_configuring_a_preempt_rt_kernel_on_raspberry_pi_5.jpg"],
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-06-21",
-    "dateModified": "2026-11-02"
+    "dateModified": "2026-11-29"
   }
   </script>
   <script type="application/ld+json">
@@ -177,7 +177,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#real-time-robotics-building-and-configuring-a-preempt_rt-kernel-on-raspberry-pi-5" class="md-skip">
+        <a href="#raspberry-pi-5-preempt_rt-kernel-and-latency-test" class="md-skip">
           Skip to content
         </a>
       
@@ -9616,72 +9616,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-real-time-vs-standard-kernels" class="md-nav__link">
+  <a href="#check-whether-preempt_rt-is-running" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Real-Time vs. Standard Kernels
+      Check whether PREEMPT_RT is running
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-setup-cross-compilation-environment" class="md-nav__link">
+  <a href="#install-the-rt-kernel-on-a-spare-card" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Setup Cross-Compilation Environment
+      Install the RT kernel on a spare card
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-downloading-kernel-source-and-the-preempt_rt-patch" class="md-nav__link">
+  <a href="#measure-wake-up-latency" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Downloading Kernel Source and the PREEMPT_RT Patch
+      Measure wake-up latency
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-configuring-the-rt-kernel" class="md-nav__link">
+  <a href="#when-a-custom-build-is-useful" class="md-nav__link">
     <span class="md-ellipsis">
-      4. Configuring the RT Kernel
+      When a custom build is useful
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-compiling-and-packaging-the-kernel" class="md-nav__link">
+  <a href="#related-guides" class="md-nav__link">
     <span class="md-ellipsis">
-      5. Compiling and Packaging the Kernel
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-installing-the-real-time-kernel-on-raspberry-pi-5" class="md-nav__link">
-    <span class="md-ellipsis">
-      6. Installing the Real-Time Kernel on Raspberry Pi 5
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-latency-verification-with-cyclictest" class="md-nav__link">
-    <span class="md-ellipsis">
-      7. Latency Verification with cyclictest
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-conclusion" class="md-nav__link">
-    <span class="md-ellipsis">
-      8. Conclusion
+      Related guides
     </span>
   </a>
   
@@ -11110,257 +11083,166 @@
 
 
 
-<div><h1 id="real-time-robotics-building-and-configuring-a-preempt_rt-kernel-on-raspberry-pi-5">Real-Time Robotics: Building and Configuring a PREEMPT_RT Kernel on Raspberry Pi 5<a class="headerlink" href="#real-time-robotics-building-and-configuring-a-preempt_rt-kernel-on-raspberry-pi-5" title="Permanent link">¶</a></h1>
-<p>In standard operating systems like Raspberry Pi OS, the Linux kernel prioritizes throughput and system efficiency over predictable execution times. While this is ideal for web hosting, media servers, and desktop use, it is problematic for <strong>robotics control, industrial automation, and audio synthesis</strong>. In these environments, missing a control loop deadline by a few milliseconds can cause physical damage, unstable motor feedback loops, or audio dropouts.</p>
-<p>PREEMPT_RT changes kernel scheduling and preemption behaviour. Measure latency under the expected load to determine whether the system meets your application deadlines.</p>
-<p>This guide covers kernel source preparation, PREEMPT_RT configuration, compilation, and latency measurements with <code>cyclictest</code>.</p>
-<hr>
-<h2 id="1-real-time-vs-standard-kernels">1. Real-Time vs. Standard Kernels<a class="headerlink" href="#1-real-time-vs-standard-kernels" title="Permanent link">¶</a></h2>
-<div class="mermaid">gantt
-    title CPU Scheduling Comparison
-    dateFormat  X
-    axisFormat %s
+<div><h1 id="raspberry-pi-5-preempt_rt-kernel-and-latency-test">Raspberry Pi 5 PREEMPT_RT Kernel and Latency Test<a class="headerlink" href="#raspberry-pi-5-preempt_rt-kernel-and-latency-test" title="Permanent link">¶</a></h1>
+<p>Run <code>uname -v</code> and check the running kernel's <code>CONFIG_PREEMPT_RT</code> setting. If you need RT on 64-bit Raspberry Pi OS, check for the official <code>linux-image-rpi-v8-rt</code> package before building a kernel. Measure a baseline on the stock kernel so you can compare the same workload after reboot.</p>
+<!-- Inline AdSense Component -->
+<div class="adsense-inline">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6051992210534346" crossorigin="anonymous"></script>
+  <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-6051992210534346" data-ad-slot="1046319900"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
 
-    section Standard Kernel
-    Low-priority task        :active, a1, 0, 10
-    System Interrupt (Kernel) :crit, a2, 10, 25
-    High-priority Task (Blocked) :a3, 25, 35
-
-    section PREEMPT_RT Kernel
-    Low-priority task        :active, b1, 0, 10
-    System Interrupt (Preempted) :crit, b2, 10, 12
-    High-priority Task (Immediate) :active, b3, 12, 22
-    System Interrupt (Resume) :crit, b4, 22, 35</div>
-<h3 id="technical-differences">Technical Differences:<a class="headerlink" href="#technical-differences" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Locking</strong>: Spinlocks are replaced with sleepable mutexes (<code>rt_mutex</code>). If a high-priority thread requests a resource held by a low-priority thread, the lock is preempted immediately using priority inheritance.</li>
-<li><strong>Interrupt Handling</strong>: In standard kernels, Interrupt Service Routines (ISRs) run in a hard-interrupt context where scheduling is disabled. Under PREEMPT_RT, interrupts are forced into schedulable kernel threads (<code>ksoftirqd</code>), meaning they can be preempted.</li>
-<li><strong>Latency Jitter</strong>: While the average latency of standard kernels is low, they suffer from high <em>max latency</em> (jitter spikes). PREEMPT_RT caps the max latency to a predictable window (usually &lt; 50 microseconds on Pi 5).</li>
-</ul>
-<hr>
-<h2 id="2-setup-cross-compilation-environment">2. Setup Cross-Compilation Environment<a class="headerlink" href="#2-setup-cross-compilation-environment" title="Permanent link">¶</a></h2>
-<p>Compiling a Linux kernel on a Raspberry Pi 5 takes roughly 15 to 30 minutes. To save time and keep the Pi clean, it is highly recommended to cross-compile the kernel on a faster x86_64 host machine running Linux (Ubuntu/Debian).</p>
-<h3 id="step-1-install-build-tools-on-host-pc">Step 1: Install Build Tools (On Host PC)<a class="headerlink" href="#step-1-install-build-tools-on-host-pc" title="Permanent link">¶</a></h3>
-<p>On your x86_64 Ubuntu/Debian build host, install the compiler toolchain and dependencies:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
-<span class="normal"><a href="#__codelineno-0-2">2</a></span>
-<span class="normal"><a href="#__codelineno-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>bc<span class="w"> </span>bison<span class="w"> </span>flex<span class="w"> </span>libssl-dev<span class="w"> </span>make<span class="w"> </span>libc6-dev<span class="w"> </span>libncurses5-dev<span class="w"> </span>-y
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>crossbuild-essential-arm64<span class="w"> </span>-y
+<p><a href="#check-whether-preempt_rt-is-running">Check the running kernel</a> · <a href="#install-the-rt-kernel-on-a-spare-card">Install the RT package</a> · <a href="#measure-wake-up-latency">Measure latency</a></p>
+<h2 id="check-whether-preempt_rt-is-running">Check whether PREEMPT_RT is running<a class="headerlink" href="#check-whether-preempt_rt-is-running" title="Permanent link">¶</a></h2>
+<p>On the Pi, run these read-only commands:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>uname<span class="w"> </span>-r
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>uname<span class="w"> </span>-v
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-r<span class="w"> </span>/sys/kernel/realtime<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Realtime sysfs flag: '</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span>cat<span class="w"> </span>/sys/kernel/realtime
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="k">fi</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="nv">config</span><span class="o">=</span><span class="s2">"/boot/config-</span><span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$config</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(CONFIG_PREEMPT_RT=|# CONFIG_PREEMPT_RT )'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$config</span><span class="s2">"</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-r<span class="w"> </span>/proc/config.gz<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span>zcat<span class="w"> </span>/proc/config.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(CONFIG_PREEMPT_RT=|# CONFIG_PREEMPT_RT )'</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="k">fi</span>
 </code></pre></div></td></tr></table></div>
-<h3 id="step-2-create-a-workspace-directory">Step 2: Create a Workspace Directory<a class="headerlink" href="#step-2-create-a-workspace-directory" title="Permanent link">¶</a></h3>
-<p>Create a dedicated workspace to host the kernel source tree and the patches:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/rpi-kernel
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>~/rpi-kernel
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_PREEMPT_RT=y</code>, or <code>/sys/kernel/realtime</code> reports <code>1</code></td>
+<td>The running kernel provides PREEMPT_RT</td>
+</tr>
+<tr>
+<td><code># CONFIG_PREEMPT_RT is not set</code></td>
+<td>The running kernel lacks PREEMPT_RT</td>
+</tr>
+<tr>
+<td>Configuration unavailable and sysfs flag absent</td>
+<td>Check the matching package configuration or the builder's recorded config</td>
+</tr>
+</tbody>
+</table>
+<p>The stock kernel can report <code>PREEMPT</code> in <code>uname -v</code>. On a Pi 4B running Raspberry Pi OS Trixie, kernel <code>6.18.50+rpt-rpi-v8</code> reported <code>PREEMPT</code>, while its matching config reported <code># CONFIG_PREEMPT_RT is not set</code>.</p>
+<p>PREEMPT_RT makes more kernel work preemptible using mechanisms such as threaded interrupts and priority inheritance on supported locks. It can reduce scheduling delays. A timer wake-up measurement still leaves out application work, I/O, drivers and the time it takes a device to respond. <a href="https://docs.kernel.org/core-api/real-time/theory.html">Linux kernel documentation on real-time preemption</a></p>
+<h2 id="install-the-rt-kernel-on-a-spare-card">Install the RT kernel on a spare card<a class="headerlink" href="#install-the-rt-kernel-on-a-spare-card" title="Permanent link">¶</a></h2>
+<p>Start from a working <strong>64-bit Raspberry Pi OS</strong> installation on spare media. Keep your everyday boot device available for recovery. The official RT package provides the 4 KiB <code>v8-rt</code> kernel. The standard Pi 5 <code>2712</code> build uses 16 KiB pages. If you want the same page size on both sides of a comparison, use the 4 KiB stock <code>v8</code> variant as your baseline. <a href="https://archive.raspberrypi.com/debian/pool/main/l/linux/">Raspberry Pi OS package archive</a> · <a href="https://www.raspberrypi.com/documentation/computers/linux_kernel.html#build-configuration">Raspberry Pi kernel variants</a></p>
+<p>Check the running system, the boot mount and the proposed installation:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>dpkg<span class="w"> </span>--print-architecture
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>findmnt<span class="w"> </span>--mountpoint<span class="w"> </span>/boot/firmware<span class="w"> </span>-o<span class="w"> </span>TARGET,SOURCE,FSTYPE
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span>/boot/firmware
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>apt-cache<span class="w"> </span>policy<span class="w"> </span>linux-image-rpi-v8-rt
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>apt-get<span class="w"> </span>-s<span class="w"> </span>install<span class="w"> </span>linux-image-rpi-v8-rt
 </code></pre></div></td></tr></table></div>
-<hr>
-<h2 id="3-downloading-kernel-source-and-the-preempt_rt-patch">3. Downloading Kernel Source and the PREEMPT_RT Patch<a class="headerlink" href="#3-downloading-kernel-source-and-the-preempt_rt-patch" title="Permanent link">¶</a></h2>
-<p>It is critical that the kernel source version matches the patch version exactly down to the minor release number.</p>
-<h3 id="step-1-determine-the-target-version">Step 1: Determine the Target Version<a class="headerlink" href="#step-1-determine-the-target-version" title="Permanent link">¶</a></h3>
-<p>We will use the <strong>stable Linux 6.1.y</strong> branch (verify current stable RT branch versions on the kernel.org RT wiki).
-Clone the official Raspberry Pi kernel repository:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
-<span class="normal"><a href="#__codelineno-2-2">2</a></span>
-<span class="normal"><a href="#__codelineno-2-3">3</a></span>
-<span class="normal"><a href="#__codelineno-2-4">4</a></span>
-<span class="normal"><a href="#__codelineno-2-5">5</a></span>
-<span class="normal"><a href="#__codelineno-2-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1"># Clone the 6.1 branch specifically</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="o">=</span><span class="m">1</span><span class="w"> </span>-b<span class="w"> </span>rpi-6.1.y<span class="w"> </span>https://github.com/raspberrypi/linux.git<span class="w"> </span>rpi-linux
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nb">cd</span><span class="w"> </span>rpi-linux
-<a id="__codelineno-2-4" name="__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="c1"># Check the exact base version of the kernel</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>Makefile
+<p>Look for <code>arm64</code>, the intended boot partition, and an RT candidate from the Raspberry Pi OS repository. Read the simulation. APT can update the stock kernels and headers alongside the new RT kernel. If it proposes removing something you need, resolve that on the test installation before proceeding.</p>
+<p>Install the candidate and check that the Raspberry Pi OS packaging hooks generated both boot files:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>linux-image-rpi-v8-rt
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>ls<span class="w"> </span>-lh<span class="w"> </span>/boot/firmware/kernel8_rt.img<span class="w"> </span>/boot/firmware/initramfs8_rt
 </code></pre></div></td></tr></table></div>
-This output displays the version structure:
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<p>If a file is missing, investigate package and initramfs errors before rebooting. On a standard Trixie installation using <code>auto_initramfs=1</code>, firmware pairs <code>kernel8_rt.img</code> with <code>initramfs8_rt</code>. <a href="https://www.raspberrypi.com/documentation/computers/config_txt.html#auto_initramfs">Raspberry Pi documentation on auto_initramfs</a></p>
+<p>Record the current kernel selection in the test card's <code>/boot/firmware/config.txt</code>. Edit the applicable section, such as <code>[pi5]</code> for a Pi 5. Select the new image and leave the standard initramfs setting in place:</p>
+<div class="language-ini highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
 <span class="normal"><a href="#__codelineno-3-2">2</a></span>
-<span class="normal"><a href="#__codelineno-3-3">3</a></span>
-<span class="normal"><a href="#__codelineno-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>VERSION = 6
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a>PATCHLEVEL = 1
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a>SUBLEVEL = 77
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a>EXTRAVERSION =
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="k">[pi5]</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="na">kernel</span><span class="o">=</span><span class="s">kernel8_rt.img</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="na">auto_initramfs</span><span class="o">=</span><span class="s">1</span>
 </code></pre></div></td></tr></table></div>
-So, our base kernel version is <strong>6.1.77</strong>. We must fetch the corresponding RT patch file.
-<h3 id="step-2-download-the-matching-rt-patch">Step 2: Download the Matching RT Patch<a class="headerlink" href="#step-2-download-the-matching-rt-patch" title="Permanent link">¶</a></h3>
-<p>Go back to the parent directory and download the patch corresponding to <code>6.1.77</code> from kernel.org:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/rpi-kernel
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://cdn.kernel.org/pub/linux/kernel/projects/rt/6.1/older/patch-6.1.77-rt24.patch.xz
+<p>If an applicable later setting already selects a different kernel or an explicit initramfs, reconcile it so the pair matches. Reboot the test installation and rerun the kernel checks. Also run:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>getconf<span class="w"> </span>PAGESIZE
 </code></pre></div></td></tr></table></div>
-<em>Note: If a direct match does not exist, find the closest sublevel release.</em>
-<h3 id="step-3-apply-the-real-time-patch">Step 3: Apply the Real-Time Patch<a class="headerlink" href="#step-3-apply-the-real-time-patch" title="Permanent link">¶</a></h3>
-<p>Navigate back into the kernel source tree and apply the compressed patch:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
-<span class="normal"><a href="#__codelineno-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>rpi-linux
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a>xzcat<span class="w"> </span>../patch-6.1.77-rt24.patch.xz<span class="w"> </span><span class="p">|</span><span class="w"> </span>patch<span class="w"> </span>-p1<span class="w"> </span>--dry-run
+<p>Look for the <code>v8-rt</code> release and <code>CONFIG_PREEMPT_RT=y</code>. If the Pi fails to boot, reconnect the original media. To undo the trial on the test card, mount its boot partition from another system and restore the original kernel and initramfs selection in <code>config.txt</code>.</p>
+<h2 id="measure-wake-up-latency">Measure wake-up latency<a class="headerlink" href="#measure-wake-up-latency" title="Permanent link">¶</a></h2>
+<h3 id="take-a-short-baseline-without-sudo">Take a short baseline without sudo<a class="headerlink" href="#take-a-short-baseline-without-sudo" title="Permanent link">¶</a></h3>
+<p>The following Python example runs for about five seconds and measures how late a normal userspace thread wakes up relative to 1 ms deadlines. It requires Python 3 and changes no scheduling settings.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="s">import time</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="s">interval_ns = 1_000_000</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="s">sample_count = 5_000</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="s">deadline_ns = time.monotonic_ns()</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="s">delays_us = []</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="s">for _ in range(sample_count):</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="s">    deadline_ns += interval_ns</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="s">    remaining_ns = deadline_ns - time.monotonic_ns()</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="s">    if remaining_ns &gt; 0:</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="s">        time.sleep(remaining_ns / 1_000_000_000)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="s">    delays_us.append(max(0, time.monotonic_ns() - deadline_ns) / 1_000)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="s">ordered = sorted(delays_us)</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="s">p99_index = (99 * len(ordered) + 99) // 100 - 1</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="s">print(f"samples={len(ordered)} p99={ordered[p99_index]:.1f} us max={ordered[-1]:.1f} us")</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="s">PY</span>
 </code></pre></div></td></tr></table></div>
-If the dry run finishes without any errors, apply the patch for real:
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>xzcat<span class="w"> </span>../patch-6.1.77-rt24.patch.xz<span class="w"> </span><span class="p">|</span><span class="w"> </span>patch<span class="w"> </span>-p1
+<p>On the stock Trixie Pi 4B, one run recorded <code>samples=5000 p99=76.5 us max=97.1 us</code>. In that run, at least 99% of the recorded wake-ups were no more than 76.5 µs late. This baseline includes Python's timing overhead and normal scheduling. Record your own results under the conditions you want to compare.</p>
+<h3 id="compare-kernels-with-cyclictest">Compare kernels with cyclictest<a class="headerlink" href="#compare-kernels-with-cyclictest" title="Permanent link">¶</a></h3>
+<p>Install <code>rt-tests</code> on the test environment. Start with a short run using FIFO scheduling:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>rt-tests
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>sudo<span class="w"> </span>cyclictest<span class="w"> </span>--default-system<span class="w"> </span>--policy<span class="o">=</span>fifo<span class="w"> </span>--priority<span class="o">=</span><span class="m">80</span><span class="w"> </span>--threads<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span>--interval<span class="o">=</span><span class="m">1000</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">30</span><span class="w"> </span>--quiet
 </code></pre></div></td></tr></table></div>
-<hr>
-<h2 id="4-configuring-the-rt-kernel">4. Configuring the RT Kernel<a class="headerlink" href="#4-configuring-the-rt-kernel" title="Permanent link">¶</a></h2>
-<p>We need to generate a default configuration for the Raspberry Pi 5 processor (BCM2712) and enable the real-time scheduling flags.</p>
-<h3 id="step-1-load-default-configuration">Step 1: Load Default Configuration<a class="headerlink" href="#step-1-load-default-configuration" title="Permanent link">¶</a></h3>
-<p>Run the default build configuration command for 64-bit Raspberry Pi boards:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
-<span class="normal"><a href="#__codelineno-7-2">2</a></span>
-<span class="normal"><a href="#__codelineno-7-3">3</a></span>
-<span class="normal"><a href="#__codelineno-7-4">4</a></span>
-<span class="normal"><a href="#__codelineno-7-5">5</a></span>
-<span class="normal"><a href="#__codelineno-7-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c1"># Set cross-compiler variables</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>arm64
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-linux-gnu-
-<a id="__codelineno-7-4" name="__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="c1"># Generate config file (.config)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6"></a>make<span class="w"> </span>bcm2712_defconfig
-</code></pre></div></td></tr></table></div>
-<h3 id="step-2-customize-kernel-options">Step 2: Customize Kernel Options<a class="headerlink" href="#step-2-customize-kernel-options" title="Permanent link">¶</a></h3>
-<p>Launch the menu configuration utility to modify the scheduler type:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>make<span class="w"> </span>menuconfig
-</code></pre></div></td></tr></table></div>
-Use the keyboard arrow keys and spacebar to navigate the menus and toggle the following options:
-<ol>
-<li>
-<p><strong>Enable Fully Preemptible Kernel</strong>:</p>
+<p>The interval is in microseconds and the duration is in seconds. <code>--default-system</code> leaves the system tuning alone. FIFO scheduling requires privileges. Keep this test bounded and run it away from workloads that must stay responsive. If the process lacks permission to set its policy, check the test environment's realtime permissions and use the non-privileged baseline above while diagnosing. <a href="https://manpages.debian.org/trixie/rt-tests/cyclictest.8.en.html">Debian cyclictest option reference</a></p>
+<p>Repeat with the same version, scheduling policy, priority, interval, CPU placement and workload on both kernels. Record the kernel release, page size, temperature and power flags. For longer runs, save a histogram as well as the maximum. Use the maximum to see what happened during that run and the histogram to see how often delays approach your budget. The real application still needs its own measurements under representative load.</p>
+<h2 id="when-a-custom-build-is-useful">When a custom build is useful<a class="headerlink" href="#when-a-custom-build-is-useful" title="Permanent link">¶</a></h2>
+<p>Build your own kernel if you need a board-specific configuration or a change unavailable in the packaged kernel. PREEMPT_RT has been part of mainline Linux since 6.12 on supported architectures. With the current <a href="https://github.com/raspberrypi/linux">Raspberry Pi kernel source</a>, pick the source revision and model-specific default configuration first. For a Pi 5 build, Raspberry Pi documents <code>bcm2712_defconfig</code> for the optimised 16 KiB variant and <code>bcm2711_defconfig</code> for the compatible 4 KiB variant.</p>
+<p>In <code>make menuconfig</code>, turn on the expert options if needed and choose the real-time preemption model. Check that the final <code>.config</code> contains <code>CONFIG_PREEMPT_RT=y</code> before building. Append a unique local version and build the image, modules and device trees from the same revision. Follow the official installation instructions on spare media and give the kernel and initramfs a matching pair of filenames. <a href="https://wiki.linuxfoundation.org/realtime/preempt_rt_versions">Linux Foundation PREEMPT_RT versions</a> · <a href="https://www.raspberrypi.com/documentation/computers/linux_kernel.html">Raspberry Pi kernel build and installation guide</a></p>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
-<li>Go to <strong>General Setup</strong> ---&gt;</li>
-<li>Go to <strong>Preemption Model</strong> ---&gt;</li>
-<li>Select <strong>Fully Preemptible Kernel (Real-Time)</strong> (<code>CONFIG_PREEMPT_RT=y</code>).</li>
-</ul>
-</li>
-<li>
-<p><strong>Disable Unneeded Virtualization/Tracing (Optional to reduce overhead)</strong>:</p>
-<ul>
-<li>Go to <strong>Kernel Hacking</strong> ---&gt;</li>
-<li>Disable <strong>Kernel Debugging</strong> and <strong>Tracers</strong> (these add massive latency jitter).</li>
-</ul>
-</li>
-<li>
-<p><strong>Check Timer Frequency</strong>:</p>
-<ul>
-<li>Go to <strong>Kernel Features</strong> ---&gt;</li>
-<li>Ensure <strong>Timer frequency</strong> is set to <strong>1000 Hz</strong> (<code>CONFIG_HZ_1000=y</code>).</li>
-</ul>
-</li>
-</ol>
-<p>Save your settings and exit the menu configuration interface.</p>
-<hr>
-<h2 id="5-compiling-and-packaging-the-kernel">5. Compiling and Packaging the Kernel<a class="headerlink" href="#5-compiling-and-packaging-the-kernel" title="Permanent link">¶</a></h2>
-<p>Now, build the kernel image, device trees, and module binaries.</p>
-<h3 id="step-1-run-the-compilation">Step 1: Run the Compilation<a class="headerlink" href="#step-1-run-the-compilation" title="Permanent link">¶</a></h3>
-<p>Compile the kernel using all available CPU threads on your host PC (adjust <code>-j</code> parameter depending on your host core count, e.g., <code>-j16</code>):
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>Image<span class="w"> </span>modules<span class="w"> </span>dtbs
-</code></pre></div></td></tr></table></div>
-This process generates the uncompressed kernel image (<code>arch/arm64/boot/Image</code>) and device tree files (<code>arch/arm64/boot/dts/broadcom/*.dtb</code>).
-<hr>
-<h2 id="6-installing-the-real-time-kernel-on-raspberry-pi-5">6. Installing the Real-Time Kernel on Raspberry Pi 5<a class="headerlink" href="#6-installing-the-real-time-kernel-on-raspberry-pi-5" title="Permanent link">¶</a></h2>
-<p>To install the compiled files, mount your Raspberry Pi's SD card (or SSD) on your host PC, or transfer the compiled artifacts to the Pi over SSH. Here, we package the modules and transfer them to a running Pi 5 over SFTP.</p>
-<h3 id="step-1-install-modules-to-a-temporary-directory-on-host-pc">Step 1: Install Modules to a Temporary Directory (On Host PC)<a class="headerlink" href="#step-1-install-modules-to-a-temporary-directory-on-host-pc" title="Permanent link">¶</a></h3>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
-<span class="normal"><a href="#__codelineno-10-2">2</a></span>
-<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span>~/rpi-kernel/rpi-linux
-<a id="__codelineno-10-2" name="__codelineno-10-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>../rt-dist/boot
-<a id="__codelineno-10-3" name="__codelineno-10-3"></a>make<span class="w"> </span><span class="nv">INSTALL_MOD_PATH</span><span class="o">=</span>../rt-dist<span class="w"> </span>modules_install
-</code></pre></div></td></tr></table></div>
-<h3 id="step-2-copy-kernel-image-and-device-trees">Step 2: Copy Kernel Image and Device Trees<a class="headerlink" href="#step-2-copy-kernel-image-and-device-trees" title="Permanent link">¶</a></h3>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
-<span class="normal"><a href="#__codelineno-11-2">2</a></span>
-<span class="normal"><a href="#__codelineno-11-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>cp<span class="w"> </span>arch/arm64/boot/Image<span class="w"> </span>../rt-dist/boot/kernel-rt.img
-<a id="__codelineno-11-2" name="__codelineno-11-2"></a>cp<span class="w"> </span>arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dtb<span class="w"> </span>../rt-dist/boot/
-<a id="__codelineno-11-3" name="__codelineno-11-3"></a>cp<span class="w"> </span>-r<span class="w"> </span>arch/arm64/boot/dts/overlays<span class="w"> </span>../rt-dist/boot/
-</code></pre></div></td></tr></table></div>
-<h3 id="step-3-transfer-to-raspberry-pi-5">Step 3: Transfer to Raspberry Pi 5<a class="headerlink" href="#step-3-transfer-to-raspberry-pi-5" title="Permanent link">¶</a></h3>
-<p>Archive the built binaries, transfer them to the Pi, and unpack them:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
-<span class="normal"><a href="#__codelineno-12-2">2</a></span>
-<span class="normal"><a href="#__codelineno-12-3">3</a></span>
-<span class="normal"><a href="#__codelineno-12-4">4</a></span>
-<span class="normal"><a href="#__codelineno-12-5">5</a></span>
-<span class="normal"><a href="#__codelineno-12-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1"># Tar the directory</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="nb">cd</span><span class="w"> </span>~/rpi-kernel
-<a id="__codelineno-12-3" name="__codelineno-12-3"></a>tar<span class="w"> </span>-czf<span class="w"> </span>rt-kernel.tar.gz<span class="w"> </span>rt-dist
-<a id="__codelineno-12-4" name="__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="c1"># Secure copy to Pi</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a>scp<span class="w"> </span>rt-kernel.tar.gz<span class="w"> </span>pi@raspberrypi.local:/home/pi/
-</code></pre></div></td></tr></table></div>
-<h3 id="step-4-install-the-files-on-the-raspberry-pi-5">Step 4: Install the Files (On the Raspberry Pi 5)<a class="headerlink" href="#step-4-install-the-files-on-the-raspberry-pi-5" title="Permanent link">¶</a></h3>
-<p>Log in to your Raspberry Pi 5 via SSH and install the files to their respective locations:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-13-10">10</a></span>
-<span class="normal"><a href="#__codelineno-13-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="c1"># Logged into the Pi 5</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="nb">cd</span><span class="w"> </span>/home/pi
-<a id="__codelineno-13-3" name="__codelineno-13-3"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>rt-kernel.tar.gz
-<a id="__codelineno-13-4" name="__codelineno-13-4"></a>
-<a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="c1"># Copy modules</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>rt-dist/lib/modules/*<span class="w"> </span>/lib/modules/
-<a id="__codelineno-13-7" name="__codelineno-13-7"></a>
-<a id="__codelineno-13-8" name="__codelineno-13-8"></a><span class="c1"># Backup original boot config and copy new images</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9"></a>sudo<span class="w"> </span>cp<span class="w"> </span>rt-dist/boot/kernel-rt.img<span class="w"> </span>/boot/firmware/
-<a id="__codelineno-13-10" name="__codelineno-13-10"></a>sudo<span class="w"> </span>cp<span class="w"> </span>rt-dist/boot/bcm2712-rpi-5-b.dtb<span class="w"> </span>/boot/firmware/
-<a id="__codelineno-13-11" name="__codelineno-13-11"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>rt-dist/boot/overlays/*<span class="w"> </span>/boot/firmware/overlays/
-</code></pre></div></td></tr></table></div>
-<h3 id="step-5-configure-bootloader-to-use-the-rt-kernel">Step 5: Configure Bootloader to use the RT Kernel<a class="headerlink" href="#step-5-configure-bootloader-to-use-the-rt-kernel" title="Permanent link">¶</a></h3>
-<p>Open the bootloader config file:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/boot/firmware/config.txt
-</code></pre></div></td></tr></table></div>
-Instruct the Pi bootloader to boot the new <code>kernel-rt.img</code> kernel:
-<div class="language-ini highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
-<span class="normal"><a href="#__codelineno-15-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="k">[all]</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="na">kernel</span><span class="o">=</span><span class="s">kernel-rt.img</span>
-</code></pre></div></td></tr></table></div>
-Save the file and reboot the Raspberry Pi 5:
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>sudo<span class="w"> </span>reboot
-</code></pre></div></td></tr></table></div>
-<hr>
-<h2 id="7-latency-verification-with-cyclictest">7. Latency Verification with <code>cyclictest</code><a class="headerlink" href="#7-latency-verification-with-cyclictest" title="Permanent link">¶</a></h2>
-<p>Once the system boots, verify that the PREEMPT_RT kernel is running:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>uname<span class="w"> </span>-a
-</code></pre></div></td></tr></table></div>
-The output must show <code>#1 SMP PREEMPT_RT</code> in the version string:
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a>Linux raspberrypi 6.1.77-rt24-v8+ #1 SMP PREEMPT_RT Mon Jun 21 2026 aarch64 GNU/Linux
-</code></pre></div></td></tr></table></div>
-<h3 id="running-the-latency-benchmark">Running the Latency Benchmark<a class="headerlink" href="#running-the-latency-benchmark" title="Permanent link">¶</a></h3>
-<p>Install the real-time test suite:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>rt-tests<span class="w"> </span>-y
-</code></pre></div></td></tr></table></div>
-<p>Now, run <code>cyclictest</code> to measure latency jitter. We will run the test under heavy system load (simulate disk and CPU stress in a separate terminal using <code>stress-ng</code> or <code>stress</code>) to test worst-case performance:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
-<span class="normal"><a href="#__codelineno-20-2">2</a></span>
-<span class="normal"><a href="#__codelineno-20-3">3</a></span>
-<span class="normal"><a href="#__codelineno-20-4">4</a></span>
-<span class="normal"><a href="#__codelineno-20-5">5</a></span>
-<span class="normal"><a href="#__codelineno-20-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="c1"># In Terminal 1: Generate system load</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>stress<span class="w"> </span>-y
-<a id="__codelineno-20-3" name="__codelineno-20-3"></a>stress<span class="w"> </span>--cpu<span class="w"> </span><span class="m">4</span><span class="w"> </span>--io<span class="w"> </span><span class="m">2</span><span class="w"> </span>--vm<span class="w"> </span><span class="m">2</span><span class="w"> </span>--vm-bytes<span class="w"> </span>128M
-<a id="__codelineno-20-4" name="__codelineno-20-4"></a>
-<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="c1"># In Terminal 2: Run latency test for 100,000 cycles</span>
-<a id="__codelineno-20-6" name="__codelineno-20-6"></a>sudo<span class="w"> </span>cyclictest<span class="w"> </span>--mlockall<span class="w"> </span>--smp<span class="w"> </span>--priority<span class="o">=</span><span class="m">99</span><span class="w"> </span>--interval<span class="o">=</span><span class="m">200</span><span class="w"> </span>--distance<span class="o">=</span><span class="m">0</span><span class="w"> </span>--loops<span class="o">=</span><span class="m">100000</span>
-</code></pre></div></td></tr></table></div>
-<h3 id="benchmark-interpretation">Benchmark Interpretation:<a class="headerlink" href="#benchmark-interpretation" title="Permanent link">¶</a></h3>
-<p></p><div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
-<span class="normal"><a href="#__codelineno-21-2">2</a></span>
-<span class="normal"><a href="#__codelineno-21-3">3</a></span>
-<span class="normal"><a href="#__codelineno-21-4">4</a></span>
-<span class="normal"><a href="#__codelineno-21-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a># Output from a Standard Kernel:
-<a id="__codelineno-21-2" name="__codelineno-21-2"></a>T: 0 ( 1234) P:99 I:200 C:100000 Min:      4 Act:    8 Avg:   15 Max:   8450 (μs)
-<a id="__codelineno-21-3" name="__codelineno-21-3"></a>
-<a id="__codelineno-21-4" name="__codelineno-21-4"></a># Output from the PREEMPT_RT Kernel on Pi 5:
-<a id="__codelineno-21-5" name="__codelineno-21-5"></a>T: 0 ( 5678) P:99 I:200 C:100000 Min:      2 Act:    4 Avg:    6 Max:     28 (μs)
-</code></pre></div></td></tr></table></div>
-- <strong>Avg (Average Latency)</strong>: Reduced from 15 microseconds to 6 microseconds.
-- <strong>Max (Maximum Jitter)</strong>: The standard kernel hit a maximum latency spike of <strong>8,450 μs</strong> (8.4 ms), which would ruin precise motor loops. The PREEMPT_RT kernel capped the maximum spike to <strong>28 μs</strong> (0.028 ms), keeping the control loop perfectly deterministic.
-<hr>
-<h2 id="8-conclusion">8. Conclusion<a class="headerlink" href="#8-conclusion" title="Permanent link">¶</a></h2>
-<p>Compare <code>cyclictest</code> results under the expected workload and record the kernel configuration. PREEMPT_RT alone does not establish that a control loop will meet its deadline.</p></div>
+<li><a href="../cpu_frequency_scaling/">Check CPU frequency and throttling under load</a></li>
+<li><a href="../raspberry_pi_boot_time_optimization__complete_performance_guide/">Measure boot time and SSH readiness</a></li>
+<li><a href="../raspberry_pi_benchmark_power_temperature_storage_network_ai/">Raspberry Pi benchmark methodology</a></li>
+</ul></div>
 
 
 
@@ -11383,7 +11265,7 @@ The output must show <code>#1 SMP PREEMPT_RT</code> in the version string:
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 2, 2026 10:09:19 JST">2026-11-02</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 29, 2026 21:30:35 JST">2026-11-29</span>
   </span>
 
     
