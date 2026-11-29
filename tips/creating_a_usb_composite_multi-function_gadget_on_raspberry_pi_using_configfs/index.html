@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Creating a USB Composite Multi-Function Gadget on Raspberry Pi using ConfigFS. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+        <meta name="description" content="Build a temporary Raspberry Pi USB gadget with Ethernet and a read-only drive. Check the controller, verify both functions on Linux, and detach safely.">
       
       
       
@@ -94,7 +94,7 @@
   <meta name="author" content="With Raspberry Pi Editorial Team">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta property="og:title" content="Raspberry Pi USB Composite Gadget with ConfigFS - With Raspberry Pi">
-  <meta property="og:description" content="Creating a USB Composite Multi-Function Gadget on Raspberry Pi using ConfigFS. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+  <meta property="og:description" content="Build a temporary Raspberry Pi USB gadget with Ethernet and a read-only drive. Check the controller, verify both functions on Linux, and detach safely.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ohyaan.github.io/tips/creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs/">
   <meta property="og:image" content="https://ohyaan.github.io/images/og/pages/tips__creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs.jpg">
@@ -106,12 +106,12 @@
     <meta property="article:published_time" content="2026-06-03">
   
   
-    <meta property="article:modified_time" content="2026-11-02">
+    <meta property="article:modified_time" content="2026-11-29">
   
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raspberry Pi USB Composite Gadget with ConfigFS - With Raspberry Pi">
-  <meta name="twitter:description" content="Creating a USB Composite Multi-Function Gadget on Raspberry Pi using ConfigFS. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.">
+  <meta name="twitter:description" content="Build a temporary Raspberry Pi USB gadget with Ethernet and a read-only drive. Check the controller, verify both functions on Linux, and detach safely.">
   <meta name="twitter:image" content="https://ohyaan.github.io/images/og/pages/tips__creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs.jpg">
 
   <meta name="google-site-verification" content="google07041ecefb07f871">
@@ -132,7 +132,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Raspberry Pi USB Composite Gadget with ConfigFS",
-    "description": "Creating a USB Composite Multi-Function Gadget on Raspberry Pi using ConfigFS. Practical Raspberry Pi setup, examples, best practices, and troubleshooting.",
+    "description": "Build a temporary Raspberry Pi USB gadget with Ethernet and a read-only drive. Check the controller, verify both functions on Linux, and detach safely.",
     "url": "https://ohyaan.github.io/tips/creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs/",
     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ohyaan.github.io/tips/creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs/"},
     "image": ["https://ohyaan.github.io/images/og/pages/tips__creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs.jpg"],
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-06-03",
-    "dateModified": "2026-11-02"
+    "dateModified": "2026-11-29"
   }
   </script>
   <script type="application/ld+json">
@@ -177,7 +177,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#creating-a-usb-composite-multi-function-gadget-on-raspberry-pi-using-configfs" class="md-skip">
+        <a href="#raspberry-pi-usb-composite-gadget-with-configfs" class="md-skip">
           Skip to content
         </a>
       
@@ -9077,45 +9077,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
+  <a href="#how-the-two-functions-share-one-cable" class="md-nav__link">
     <span class="md-ellipsis">
-      Introduction
+      How the two functions share one cable
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements-setup" class="md-nav__link">
+  <a href="#1-check-the-usb-device-controller" class="md-nav__link">
     <span class="md-ellipsis">
-      Requirements &amp; Setup
+      1. Check the USB device controller
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-create-the-configfs-gadget-script" class="md-nav__link">
+  <a href="#2-prepare-a-disposable-fat-image" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Create the ConfigFS Gadget Script
+      2. Prepare a disposable FAT image
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-enable-service-at-boot" class="md-nav__link">
+  <a href="#3-create-and-bind-the-gadget" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Enable Service at Boot
+      3. Create and bind the gadget
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-connecting-and-configuring-the-host" class="md-nav__link">
+  <a href="#4-test-both-functions-on-the-linux-host" class="md-nav__link">
     <span class="md-ellipsis">
-      4. Connecting and Configuring the Host
+      4. Test both functions on the Linux host
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detach-and-clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      Detach and clean up
     </span>
   </a>
   
@@ -11101,11 +11110,8 @@
 
 
 
-<div><h1 id="creating-a-usb-composite-multi-function-gadget-on-raspberry-pi-using-configfs">Creating a USB Composite Multi-Function Gadget on Raspberry Pi using ConfigFS<a class="headerlink" href="#creating-a-usb-composite-multi-function-gadget-on-raspberry-pi-using-configfs" title="Permanent link">¶</a></h1>
-<p>Learn how to configure your Raspberry Pi as a multi-functional USB device! Using Linux ConfigFS, you can share a storage volume, emulate an ethernet connection, and provide a serial console simultaneously over a single USB cable.</p>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">¶</a></h2>
-<p>Legacy Linux USB gadget modules (like <code>g_ether</code> or <code>g_mass_storage</code>) only allow you to emulate one device type at a time. If you want your Raspberry Pi to act as both a network interface and a USB drive, you must use <strong>ConfigFS</strong> (specifically, the <code>libcomposite</code> driver).</p>
-<p>ConfigFS allows you to build a <strong>USB Composite Device</strong>. When plugged into a computer, it shows up as multiple independent devices connected through a virtual USB hub.</p>
+<div><h1 id="raspberry-pi-usb-composite-gadget-with-configfs">Raspberry Pi USB Composite Gadget with ConfigFS<a class="headerlink" href="#raspberry-pi-usb-composite-gadget-with-configfs" title="Permanent link">¶</a></h1>
+<p>Use ConfigFS to expose <strong>USB Ethernet and a read-only USB drive</strong> through one data cable. This example creates one USB device with two functions. A Linux host should see both a network adapter and a FAT volume containing a sample file. Test those two results before adding automatic startup.</p>
 <!-- Inline AdSense Component -->
 <div class="adsense-inline">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6051992210534346" crossorigin="anonymous"></script>
@@ -11115,204 +11121,231 @@
   </script>
 </div>
 
-<hr>
-<h2 id="requirements-setup">Requirements &amp; Setup<a class="headerlink" href="#requirements-setup" title="Permanent link">¶</a></h2>
-<p>Make sure your Raspberry Pi model supports USB OTG (Pi Zero, Zero W, Zero 2 W, or Pi 4) and that you are using a USB data cable.</p>
-<h3 id="1-enable-usb-drivers">1. Enable USB Drivers<a class="headerlink" href="#1-enable-usb-drivers" title="Permanent link">¶</a></h3>
-<p>Edit the boot config file:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/boot/firmware/config.txt
+<p><a href="#1-check-the-usb-device-controller">Check the controller</a> · <a href="#3-create-and-bind-the-gadget">Create the gadget</a> · <a href="#4-test-both-functions-on-the-linux-host">Test both functions</a></p>
+<p>If you only need SSH over USB, start with <a href="../raspberry_pi_usb_gadget_mode_ssh_over_usb_trixie/">Raspberry Pi OS USB Gadget Mode</a>. If you only need a drive, see <a href="../raspberry_pi_as_usb_otg_device_mass_storage_emulation/">USB mass storage</a>.</p>
+<h2 id="how-the-two-functions-share-one-cable">How the two functions share one cable<a class="headerlink" href="#how-the-two-functions-share-one-cable" title="Permanent link">¶</a></h2>
+<div class="mermaid">flowchart LR
+    host["Linux host"] &lt;--&gt;|"One USB data cable"| gadget["Pi USB device controller"]
+    gadget --- ethernet["CDC-ECM Ethernet"]
+    gadget --- storage["Read-only mass storage"]
+    storage --- image["Disposable FAT image"]</div>
+<p>The host sees one composite device. The two interfaces can bind to separate host drivers. Ethernet and storage can therefore work or fail independently. <a href="https://docs.kernel.org/usb/gadget_configfs.html">Linux ConfigFS USB gadget documentation</a></p>
+<h2 id="1-check-the-usb-device-controller">1. Check the USB device controller<a class="headerlink" href="#1-check-the-usb-device-controller" title="Permanent link">¶</a></h2>
+<p>Use a board, port and data cable that support <a href="../raspberry_pi_usb_gadget_mode_comparison/#model-and-port-compatibility">USB peripheral mode</a>. Manage the Pi over Ethernet, Wi-Fi or a local console during this trial. An existing USB connection can go away when its gadget stops.</p>
+<p>On the Pi, list controllers and read their state and bound function:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">for</span><span class="w"> </span>controller<span class="w"> </span><span class="k">in</span><span class="w"> </span>/sys/class/udc/*<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$controller</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\nController: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">controller</span><span class="p">##*/</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'State: '</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$controller</span><span class="s2">/state"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Function: '</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">    </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$controller</span><span class="s2">/function"</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="k">done</span>
 </code></pre></div></td></tr></table></div>
-Add this overlay at the bottom:
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>dtoverlay=dwc2
+<p>If no controller appears, <a href="../usb_ethernet_gadget_setup/#1-enable-the-usb-device-controller">check the board's peripheral-mode setup</a>. If <code>function</code> already reports <code>g_ether</code> or another driver, that controller is busy. Test on a spare setup with a free controller. On the Pi 4B used for the read-only inspection, the driver was <code>g_ether</code> and the state was <code>configured</code>.</p>
+<h2 id="2-prepare-a-disposable-fat-image">2. Prepare a disposable FAT image<a class="headerlink" href="#2-prepare-a-disposable-fat-image" title="Permanent link">¶</a></h2>
+<p>On the Pi, install the tools. The image goes in a new user-owned directory.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>dosfstools<span class="w"> </span>mtools
 </code></pre></div></td></tr></table></div>
-<p>Next, add the kernel composite modules to load at boot:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/modules
+<p>Run this as your normal user. Keep the same terminal open for the next step, which uses <code>image</code>.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nv">demo_dir</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/withpi-composite.XXXXXXXX"</span><span class="k">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">    </span><span class="nv">image</span><span class="o">=</span><span class="s2">"</span><span class="nv">$demo_dir</span><span class="s2">/volume.img"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span>truncate<span class="w"> </span>-s<span class="w"> </span>32M<span class="w"> </span><span class="s2">"</span><span class="nv">$image</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span>/usr/sbin/mkfs.vfat<span class="w"> </span>-n<span class="w"> </span>WITHPI<span class="w"> </span><span class="s2">"</span><span class="nv">$image</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Read-only Raspberry Pi USB test.\n'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$demo_dir</span><span class="s2">/readme.txt"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span>mcopy<span class="w"> </span>-i<span class="w"> </span><span class="s2">"</span><span class="nv">$image</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$demo_dir</span><span class="s2">/readme.txt"</span><span class="w"> </span>::README.TXT<span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">    </span>mtype<span class="w"> </span>-i<span class="w"> </span><span class="s2">"</span><span class="nv">$image</span><span class="s2">"</span><span class="w"> </span>::README.TXT
 </code></pre></div></td></tr></table></div>
-Add the following line (unlike the legacy driver, we use <code>libcomposite</code> here):
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
-<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>dwc2
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a>libcomposite
+<p>The last line reads back the file you will look for on the host. Use this regular image file as the backing store. Keep it unchanged while it is exported. <a href="https://docs.kernel.org/usb/mass-storage.html">Linux mass-storage backing-file rules</a></p>
+<h2 id="3-create-and-bind-the-gadget">3. Create and bind the gadget<a class="headerlink" href="#3-create-and-bind-the-gadget" title="Permanent link">¶</a></h2>
+<p>Load the composite gadget module and confirm that ConfigFS is mounted:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo<span class="w"> </span>modprobe<span class="w"> </span>libcomposite
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>findmnt<span class="w"> </span>--mountpoint<span class="w"> </span>/sys/kernel/config<span class="w"> </span>-o<span class="w"> </span>TARGET,FSTYPE
 </code></pre></div></td></tr></table></div>
-Save and exit.
-<hr>
-<h2 id="2-create-the-configfs-gadget-script">2. Create the ConfigFS Gadget Script<a class="headerlink" href="#2-create-the-configfs-gadget-script" title="Permanent link">¶</a></h2>
-<p>The configuration of a composite device is handled entirely by creating directory structures in <code>/sys/kernel/config/usb_gadget/</code>. </p>
-<p>We will write a shell script to set up a composite gadget that provides <strong>USB Ethernet (RNDIS/CDC)</strong> and a <strong>Virtual USB Storage Drive</strong>.</p>
-<ol>
-<li>Create the configuration script:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/usr/bin/enable-composite-gadget.sh
-</code></pre></div></td></tr></table></div></li>
-<li>Paste the following script:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-5-10">10</a></span>
-<span class="normal"><a href="#__codelineno-5-11">11</a></span>
-<span class="normal"><a href="#__codelineno-5-12">12</a></span>
-<span class="normal"><a href="#__codelineno-5-13">13</a></span>
-<span class="normal"><a href="#__codelineno-5-14">14</a></span>
-<span class="normal"><a href="#__codelineno-5-15">15</a></span>
-<span class="normal"><a href="#__codelineno-5-16">16</a></span>
-<span class="normal"><a href="#__codelineno-5-17">17</a></span>
-<span class="normal"><a href="#__codelineno-5-18">18</a></span>
-<span class="normal"><a href="#__codelineno-5-19">19</a></span>
-<span class="normal"><a href="#__codelineno-5-20">20</a></span>
-<span class="normal"><a href="#__codelineno-5-21">21</a></span>
-<span class="normal"><a href="#__codelineno-5-22">22</a></span>
-<span class="normal"><a href="#__codelineno-5-23">23</a></span>
-<span class="normal"><a href="#__codelineno-5-24">24</a></span>
-<span class="normal"><a href="#__codelineno-5-25">25</a></span>
-<span class="normal"><a href="#__codelineno-5-26">26</a></span>
-<span class="normal"><a href="#__codelineno-5-27">27</a></span>
-<span class="normal"><a href="#__codelineno-5-28">28</a></span>
-<span class="normal"><a href="#__codelineno-5-29">29</a></span>
-<span class="normal"><a href="#__codelineno-5-30">30</a></span>
-<span class="normal"><a href="#__codelineno-5-31">31</a></span>
-<span class="normal"><a href="#__codelineno-5-32">32</a></span>
-<span class="normal"><a href="#__codelineno-5-33">33</a></span>
-<span class="normal"><a href="#__codelineno-5-34">34</a></span>
-<span class="normal"><a href="#__codelineno-5-35">35</a></span>
-<span class="normal"><a href="#__codelineno-5-36">36</a></span>
-<span class="normal"><a href="#__codelineno-5-37">37</a></span>
-<span class="normal"><a href="#__codelineno-5-38">38</a></span>
-<span class="normal"><a href="#__codelineno-5-39">39</a></span>
-<span class="normal"><a href="#__codelineno-5-40">40</a></span>
-<span class="normal"><a href="#__codelineno-5-41">41</a></span>
-<span class="normal"><a href="#__codelineno-5-42">42</a></span>
-<span class="normal"><a href="#__codelineno-5-43">43</a></span>
-<span class="normal"><a href="#__codelineno-5-44">44</a></span>
-<span class="normal"><a href="#__codelineno-5-45">45</a></span>
-<span class="normal"><a href="#__codelineno-5-46">46</a></span>
-<span class="normal"><a href="#__codelineno-5-47">47</a></span>
-<span class="normal"><a href="#__codelineno-5-48">48</a></span>
-<span class="normal"><a href="#__codelineno-5-49">49</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="ch">#!/bin/bash</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="c1"># Set up a Multi-Function USB Composite Gadget</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="c1"># 1. Create a virtual disk image to share (if not already created)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span>/shared_storage.bin<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">    </span><span class="c1"># Create a 256MB raw storage file</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">    </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/zero<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/shared_storage.bin<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>1M<span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">256</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span>mkdosfs<span class="w"> </span>/shared_storage.bin<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-I
-<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="k">fi</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10"></a>
-<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="c1"># 2. Enter ConfigFS gadget tree</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="nb">cd</span><span class="w"> </span>/sys/kernel/config/usb_gadget/
-<a id="__codelineno-5-13" name="__codelineno-5-13"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>multi_gadget
-<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="nb">cd</span><span class="w"> </span>multi_gadget
-<a id="__codelineno-5-15" name="__codelineno-5-15"></a>
-<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="c1"># 3. Setup USB descriptors</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="nb">echo</span><span class="w"> </span>0x1d6b<span class="w"> </span>&gt;<span class="w"> </span>idVendor<span class="w">  </span><span class="c1"># Linux Foundation</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="nb">echo</span><span class="w"> </span>0x0104<span class="w"> </span>&gt;<span class="w"> </span>idProduct<span class="w"> </span><span class="c1"># Multifunction Composite Gadget</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="nb">echo</span><span class="w"> </span>0x0100<span class="w"> </span>&gt;<span class="w"> </span>bcdDevice
-<a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="nb">echo</span><span class="w"> </span>0x0200<span class="w"> </span>&gt;<span class="w"> </span>bcdUSB
-<a id="__codelineno-5-21" name="__codelineno-5-21"></a>
-<a id="__codelineno-5-22" name="__codelineno-5-22"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>strings/0x409
-<a id="__codelineno-5-23" name="__codelineno-5-23"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"1234567890"</span><span class="w"> </span>&gt;<span class="w"> </span>strings/0x409/serialnumber
-<a id="__codelineno-5-24" name="__codelineno-5-24"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Raspberry Pi"</span><span class="w"> </span>&gt;<span class="w"> </span>strings/0x409/manufacturer
-<a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Pi Composite Gadget"</span><span class="w"> </span>&gt;<span class="w"> </span>strings/0x409/product
-<a id="__codelineno-5-26" name="__codelineno-5-26"></a>
-<a id="__codelineno-5-27" name="__codelineno-5-27"></a><span class="c1"># 4. Define functions</span>
-<a id="__codelineno-5-28" name="__codelineno-5-28"></a>
-<a id="__codelineno-5-29" name="__codelineno-5-29"></a><span class="c1"># Function A: USB Ethernet (CDC-ECM for macOS/Linux, RNDIS for Windows compatibility)</span>
-<a id="__codelineno-5-30" name="__codelineno-5-30"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>functions/ecm.usb0
-<a id="__codelineno-5-31" name="__codelineno-5-31"></a>
-<a id="__codelineno-5-32" name="__codelineno-5-32"></a><span class="c1"># Function B: USB Mass Storage</span>
-<a id="__codelineno-5-33" name="__codelineno-5-33"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>functions/mass_storage.usb0
-<a id="__codelineno-5-34" name="__codelineno-5-34"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>functions/mass_storage.usb0/stall
-<a id="__codelineno-5-35" name="__codelineno-5-35"></a><span class="nb">echo</span><span class="w"> </span>/shared_storage.bin<span class="w"> </span>&gt;<span class="w"> </span>functions/mass_storage.usb0/lun.0/file
-<a id="__codelineno-5-36" name="__codelineno-5-36"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>functions/mass_storage.usb0/lun.0/removable
-<a id="__codelineno-5-37" name="__codelineno-5-37"></a>
-<a id="__codelineno-5-38" name="__codelineno-5-38"></a><span class="c1"># 5. Bind functions to configurations</span>
-<a id="__codelineno-5-39" name="__codelineno-5-39"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>configs/c.1/strings/0x409
-<a id="__codelineno-5-40" name="__codelineno-5-40"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Composite Configuration"</span><span class="w"> </span>&gt;<span class="w"> </span>configs/c.1/strings/0x409/configuration
-<a id="__codelineno-5-41" name="__codelineno-5-41"></a><span class="nb">echo</span><span class="w"> </span><span class="m">250</span><span class="w"> </span>&gt;<span class="w"> </span>configs/c.1/bmAttributes
-<a id="__codelineno-5-42" name="__codelineno-5-42"></a><span class="nb">echo</span><span class="w"> </span><span class="m">500</span><span class="w"> </span>&gt;<span class="w"> </span>configs/c.1/MaxPower
-<a id="__codelineno-5-43" name="__codelineno-5-43"></a>
-<a id="__codelineno-5-44" name="__codelineno-5-44"></a><span class="c1"># Link both functions to this configuration</span>
-<a id="__codelineno-5-45" name="__codelineno-5-45"></a>ln<span class="w"> </span>-s<span class="w"> </span>functions/ecm.usb0<span class="w"> </span>configs/c.1/
-<a id="__codelineno-5-46" name="__codelineno-5-46"></a>ln<span class="w"> </span>-s<span class="w"> </span>functions/mass_storage.usb0<span class="w"> </span>configs/c.1/
-<a id="__codelineno-5-47" name="__codelineno-5-47"></a>
-<a id="__codelineno-5-48" name="__codelineno-5-48"></a><span class="c1"># 6. Enable the composite gadget</span>
-<a id="__codelineno-5-49" name="__codelineno-5-49"></a>ls<span class="w"> </span>/sys/class/udc<span class="w"> </span>&gt;<span class="w"> </span>UDC
-</code></pre></div></td></tr></table></div></li>
-<li>Make the script executable:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/bin/enable-composite-gadget.sh
-</code></pre></div></td></tr></table></div></li>
-</ol>
-<hr>
-<h2 id="3-enable-service-at-boot">3. Enable Service at Boot<a class="headerlink" href="#3-enable-service-at-boot" title="Permanent link">¶</a></h2>
-<p>Run the script automatically when the system starts by wrapping it in a systemd service.</p>
-<ol>
-<li>Create the service:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/usb-composite.service
-</code></pre></div></td></tr></table></div></li>
-<li>Paste the following configuration:
-   <div class="language-ini highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-8-10">10</a></span>
-<span class="normal"><a href="#__codelineno-8-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="k">[Unit]</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="na">Description</span><span class="o">=</span><span class="s">USB Composite Gadget Installer</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="na">After</span><span class="o">=</span><span class="s">local-fs.target</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4"></a>
-<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="k">[Service]</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="na">Type</span><span class="o">=</span><span class="s">oneshot</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/enable-composite-gadget.sh</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="na">RemainAfterExit</span><span class="o">=</span><span class="s">yes</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9"></a>
-<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="k">[Install]</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
-</code></pre></div></td></tr></table></div></li>
-<li>Enable the service:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>usb-composite.service
-</code></pre></div></td></tr></table></div></li>
-<li><strong>Reboot the Raspberry Pi</strong>:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>sudo<span class="w"> </span>reboot
-</code></pre></div></td></tr></table></div></li>
-</ol>
-<hr>
-<h2 id="4-connecting-and-configuring-the-host">4. Connecting and Configuring the Host<a class="headerlink" href="#4-connecting-and-configuring-the-host" title="Permanent link">¶</a></h2>
-<p>Once rebooted, connect the Pi to your computer:</p>
-<ul>
-<li><strong>As a USB Storage Drive</strong>: Your host PC will instantly mount a new 256MB flash drive.</li>
-<li><strong>As an Ethernet Card</strong>: The host PC will detect a new virtual network adapter. <ul>
-<li>To access your Pi over the network, you must configure a static IP on the Pi's <code>usb0</code> interface.</li>
-</ul>
-</li>
-</ul>
-<p>To assign a static IP on the Pi under NetworkManager (Bookworm and later), run:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>connection<span class="w"> </span>add<span class="w"> </span><span class="nb">type</span><span class="w"> </span>ethernet<span class="w"> </span>con-name<span class="w"> </span><span class="s2">"USB Gadget"</span><span class="w"> </span>ifname<span class="w"> </span>usb0<span class="w"> </span>ip4<span class="w"> </span><span class="m">192</span>.168.7.2/24
+<p>If that path is not mounted on a standard Raspberry Pi OS install, mount ConfigFS with <code>sudo mount -t configfs configfs /sys/kernel/config</code>. Confirm <code>FSTYPE</code> is <code>configfs</code> before continuing.</p>
+<p>In the same terminal, set <code>udc</code> to the <strong>exact controller name</strong> printed in Step 1. The value below is an example. The setup refuses to start if that controller is already bound or the demo name is already in use.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span>
+<span class="normal"><a href="#__codelineno-4-29">29</a></span>
+<span class="normal"><a href="#__codelineno-4-30">30</a></span>
+<span class="normal"><a href="#__codelineno-4-31">31</a></span>
+<span class="normal"><a href="#__codelineno-4-32">32</a></span>
+<span class="normal"><a href="#__codelineno-4-33">33</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="nv">udc</span><span class="o">=</span>fe980000.usb
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$image</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$udc</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'SETUP'</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="s">set -euo pipefail</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="s">image=$(realpath -e -- "$1")</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="s">udc=$2</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="s">controller="/sys/class/udc/$udc"</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="s">root=/sys/kernel/config/usb_gadget</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="s">gadget="$root/withpi-ecm-storage-demo"</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="s">test -f "$image"</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="s">test -r "$controller/function"</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="s">if [ -n "$(cat "$controller/function")" ]; then</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="s">    printf 'Controller already has a gadget driver.\n' &gt;&amp;2</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="s">    exit 1</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="s">fi</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="s">mkdir "$gadget"</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="s">cd "$gadget"</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="s">printf '0x1d6b\n' &gt; idVendor</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="s">printf '0x0104\n' &gt; idProduct</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a><span class="s">mkdir strings/0x409</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a><span class="s">printf 'WithPi lab\n' &gt; strings/0x409/manufacturer</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="s">printf 'Pi ECM and Storage Demo\n' &gt; strings/0x409/product</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="s">mkdir configs/c.1</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="s">mkdir functions/ecm.usb0 functions/mass_storage.usb0</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a><span class="s">printf '1\n' &gt; functions/mass_storage.usb0/lun.0/ro</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a><span class="s">printf '1\n' &gt; functions/mass_storage.usb0/lun.0/removable</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29"></a><span class="s">printf '%s\n' "$image" &gt; functions/mass_storage.usb0/lun.0/file</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30"></a><span class="s">ln -s functions/ecm.usb0 configs/c.1/</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31"></a><span class="s">ln -s functions/mass_storage.usb0 configs/c.1/</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="s">printf '%s\n' "$udc" &gt; UDC</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33"></a><span class="s">SETUP</span>
 </code></pre></div></td></tr></table></div>
-Then assign a matching IP address (e.g. <code>192.168.7.1/24</code>) to the corresponding virtual interface on your host computer. You can then access the Pi via SSH at <code>username@192.168.7.2</code>.
-<hr>
+<p>The vendor and product IDs are for this local example. Use IDs assigned to your device for a distributed product. The final line binds the finished gadget to the controller. If setup fails after creating the demo directory, run <a href="#detach-and-clean-up">Detach and clean up</a> before retrying.</p>
+<h2 id="4-test-both-functions-on-the-linux-host">4. Test both functions on the Linux host<a class="headerlink" href="#4-test-both-functions-on-the-linux-host" title="Permanent link">¶</a></h2>
+<p>Connect the USB data cable. On the host, run:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>lsusb<span class="w"> </span>-t
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,TRAN,RO,FSTYPE,LABEL,MOUNTPOINTS
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>ip<span class="w"> </span>-brief<span class="w"> </span>link
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB enumeration</td>
+<td>Both a communications interface and a mass-storage interface appear for the same USB device in <code>lsusb -t</code>.</td>
+</tr>
+<tr>
+<td>Read-only drive</td>
+<td>A FAT volume labelled <code>WITHPI</code> appears with <code>RO</code> set to <code>1</code>. Open <code>README.TXT</code> if the host mounts it, or mount the identified volume read-only first.</td>
+</tr>
+<tr>
+<td>USB Ethernet</td>
+<td>A new interface appears on the host. Identify it and the Pi-side interface, then <a href="../usb_ethernet_gadget_setup/#4-assign-an-address-on-the-pi">assign addresses to both sides and test SSH</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>This configuration supplies <strong>CDC-ECM</strong> for a Linux host. If a Windows host sees the disk only, check the host's network driver support. Selecting an RNDIS driver does not add an RNDIS function to this gadget.</p>
+<h2 id="detach-and-clean-up">Detach and clean up<a class="headerlink" href="#detach-and-clean-up" title="Permanent link">¶</a></h2>
+<p>Close files on the host and eject the <code>WITHPI</code> volume. Keep your independent Pi session open and run:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>sudo<span class="w"> </span>bash<span class="w"> </span><span class="s">&lt;&lt;'CLEANUP'</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="s">set -euo pipefail</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="s">gadget=/sys/kernel/config/usb_gadget/withpi-ecm-storage-demo</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="s">[ -d "$gadget" ] || exit 0</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="s">cd "$gadget"</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="s">if [ -n "$(cat UDC)" ]; then</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="s">    printf '\n' &gt; UDC</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="s">fi</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="s">rm -f configs/c.1/ecm.usb0 configs/c.1/mass_storage.usb0</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="s">for dir in functions/mass_storage.usb0 functions/ecm.usb0 configs/c.1 strings/0x409; do</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="s">    [ ! -d "$dir" ] || rmdir "$dir"</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="s">done</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="s">cd ..</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="s">rmdir "$gadget"</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="s">CLEANUP</span>
+</code></pre></div></td></tr></table></div>
+<p>This removes the demo gadget. The FAT image stays in your temporary directory so you can inspect it or remove it later. If you created a temporary network profile for the trial, use the <a href="../usb_ethernet_gadget_setup/#finish-or-undo-the-trial">network guide's cleanup steps</a>.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
-<ul>
-<li><strong>Host does not recognize the Ethernet adapter (Windows)</strong>:<ul>
-<li>Windows occasionally struggles to recognize ConfigFS virtual ethernet adapters by default. You may need to manually open the <strong>Device Manager</strong>, find the unknown network device, and update its driver choosing the "Remote NDIS (RNDIS) Compatible Device" driver from the Windows system driver list.</li>
-</ul>
-</li>
-<li><strong>File System Conflicts</strong>:<ul>
-<li><em>Warning</em>: Do not mount <code>/shared_storage.bin</code> on both the host computer and the Raspberry Pi simultaneously in write-mode. FAT32 does not support concurrent write access, and doing so will corrupt the filesystem. If you need the Pi to read files written by the host, unmount the drive on the host PC first, then mount it on the Pi.</li>
-</ul>
-</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No device on the host</td>
+<td>Check the data cable, peripheral port and controller state. <a href="../raspberry_pi_usb_gadget_usb0_missing_troubleshooting/">USB detection checklist</a></td>
+</tr>
+<tr>
+<td>Binding to <code>UDC</code> fails</td>
+<td>Confirm the exact controller name and that <code>function</code> is empty. The kernel may also reject a combination the USB controller cannot provide.</td>
+</tr>
+<tr>
+<td>Drive works but there is no network adapter</td>
+<td>Check that the ECM interface has a driver on the host.</td>
+</tr>
+<tr>
+<td>Network adapter exists but SSH times out</td>
+<td>Check addresses, link state and SSH separately.</td>
+</tr>
+<tr>
+<td>Gadget appears but the disk is missing</td>
+<td>Check the mass-storage entry in <code>lsusb -t</code> and the backing-file path. After the host ejects the volume, reattach the image in a new trial.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../raspberry_pi_usb_gadget_mode_comparison/">Compare USB Gadget modes</a></li>
 <li><a href="../raspberry_pi_as_usb_otg_device_mass_storage_emulation/">USB mass-storage emulation</a></li>
-<li><a href="../how_to_turn_your_raspberry_pi_into_a_usb_hid_keyboard_or_mouse/">USB HID keyboard or mouse</a></li>
 <li><a href="../how_to_build_a_usb_midi_device_with_raspberry_pi/">USB MIDI gadget</a></li>
 <li><a href="../usb_ethernet_gadget_setup/">Manual USB Ethernet gadget</a></li>
 </ul></div>
@@ -11338,7 +11371,7 @@ Then assign a matching IP address (e.g. <code>192.168.7.1/24</code>) to the corr
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 2, 2026 10:09:19 JST">2026-11-02</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 29, 2026 21:40:37 JST">2026-11-29</span>
   </span>
 
     
