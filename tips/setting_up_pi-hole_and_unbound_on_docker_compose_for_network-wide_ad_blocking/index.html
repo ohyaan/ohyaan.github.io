@@ -16,7 +16,7 @@
         <link rel="prev" href="../how_to_build_a_network-wide_ad_blocker_with_raspberry_pi_and_pi-hole/">
       
       
-        <link rel="next" href="../secure_remote_access_to_raspberry_pi_using_tailscale__no_port_forwarding_/">
+        <link rel="next" href="../raspberry_pi_dns_port_53_already_in_use/">
       
       
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../feed_rss_created.xml">
@@ -8325,6 +8325,8 @@
       
         
       
+        
+      
     
     
       
@@ -8628,6 +8630,28 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_dns_port_53_already_in_use/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fix DNS Port 53 Already in Use on Raspberry Pi
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -11511,34 +11535,79 @@
 </ul>
 <hr>
 <h2 id="step-1-resolve-port-53-conflicts">Step 1: Resolve Port 53 Conflicts<a class="headerlink" href="#step-1-resolve-port-53-conflicts" title="Permanent link">¶</a></h2>
-<p>By default, modern Linux systems run <code>systemd-resolved</code>, which binds to Port 53 (the standard DNS port). This will block Pi-hole from starting. You must disable this local listener.</p>
-<ol>
-<li>Disable <code>systemd-resolved</code>:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>systemd-resolved
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>systemd-resolved
-</code></pre></div></td></tr></table></div></li>
-<li>Configure a static DNS resolver for the Raspberry Pi itself so it can still download Docker images:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/resolv.conf
+<p>Check whether the Pi's LAN address is available on TCP and UDP port 53.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>ip<span class="w"> </span>-brief<span class="w"> </span>-4<span class="w"> </span>address
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-lntup<span class="w"> </span><span class="s1">'( sport = :53 )'</span>
 </code></pre></div></td></tr></table></div>
-   Replace the content with a public DNS server (e.g., Cloudflare):
-   <div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>nameserver 1.1.1.1
-</code></pre></div></td></tr></table></div></li>
-</ol>
+<p>Use a reserved LAN address for the Pi. The Compose example publishes DNS on <code>192.168.1.42</code>, which you should replace with that address. A loopback-only resolver can stay running while Pi-hole uses the LAN address. If another service uses that address or listens on all addresses, identify it first. <a href="../raspberry_pi_dns_port_53_already_in_use/">Fix port 53 conflicts</a></p>
 <hr>
 <h2 id="step-2-create-the-project-directories">Step 2: Create the Project Directories<a class="headerlink" href="#step-2-create-the-project-directories" title="Permanent link">¶</a></h2>
 <p>Set up a directory structure to store your configuration files.</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span>
-<span class="normal"><a href="#__codelineno-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/pihole-unbound/pihole
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/pihole-unbound/unbound
-<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="nb">cd</span><span class="w"> </span>~/pihole-unbound
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/pihole-unbound/pihole
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/pihole-unbound/unbound
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nb">cd</span><span class="w"> </span>~/pihole-unbound
 </code></pre></div></td></tr></table></div>
 <p>Create a custom Unbound configuration file:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>nano<span class="w"> </span>unbound/unbound.conf
+</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>nano<span class="w"> </span>unbound/unbound.conf
 </code></pre></div></td></tr></table></div>
 <p>Paste the following secure recursive resolver configuration:
-</p><div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+</p><div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>server:
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>    verbosity: 1
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>    interface: 0.0.0.0@5335
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>    do-ip4: yes
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>    do-udp: yes
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>    do-tcp: yes
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>    # Allow queries from local network only
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>    access-control: 127.0.0.0/8 allow
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>    access-control: 172.16.0.0/12 allow
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>    access-control: 192.168.0.0/16 allow
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a>    # Hide identity
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>    hide-identity: yes
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a>    hide-version: yes
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a>    # Security settings
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a>    harden-glue: yes
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a>    harden-dnssec-stripped: yes
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a>    use-caps-for-id: no
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a>    edns-buffer-size: 1232
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a>    prefetch: yes
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a>    num-threads: 1
+</code></pre></div></td></tr></table></div>
+<em>Note: Unbound is configured to run on port <code>5335</code> to avoid conflicting with Pi-hole's port <code>53</code>.</em>
+<hr>
+<h2 id="step-3-write-the-docker-compose-file">Step 3: Write the Docker Compose File<a class="headerlink" href="#step-3-write-the-docker-compose-file" title="Permanent link">¶</a></h2>
+<p>Now create the <code>docker-compose.yml</code> file to link both containers.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>nano<span class="w"> </span>docker-compose.yml
+</code></pre></div></td></tr></table></div>
+<p>Add the following multi-container service definition:
+</p><div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
 <span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
@@ -11560,122 +11629,69 @@
 <span class="normal"><a href="#__codelineno-6-20">20</a></span>
 <span class="normal"><a href="#__codelineno-6-21">21</a></span>
 <span class="normal"><a href="#__codelineno-6-22">22</a></span>
-<span class="normal"><a href="#__codelineno-6-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>server:
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a>    verbosity: 1
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a>    interface: 0.0.0.0@5335
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a>    do-ip4: yes
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a>    do-udp: yes
-<a id="__codelineno-6-6" name="__codelineno-6-6"></a>    do-tcp: yes
-<a id="__codelineno-6-7" name="__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8"></a>    # Allow queries from local network only
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a>    access-control: 127.0.0.0/8 allow
-<a id="__codelineno-6-10" name="__codelineno-6-10"></a>    access-control: 172.16.0.0/12 allow
-<a id="__codelineno-6-11" name="__codelineno-6-11"></a>    access-control: 192.168.0.0/16 allow
-<a id="__codelineno-6-12" name="__codelineno-6-12"></a>
-<a id="__codelineno-6-13" name="__codelineno-6-13"></a>    # Hide identity
-<a id="__codelineno-6-14" name="__codelineno-6-14"></a>    hide-identity: yes
-<a id="__codelineno-6-15" name="__codelineno-6-15"></a>    hide-version: yes
-<a id="__codelineno-6-16" name="__codelineno-6-16"></a>
-<a id="__codelineno-6-17" name="__codelineno-6-17"></a>    # Security settings
-<a id="__codelineno-6-18" name="__codelineno-6-18"></a>    harden-glue: yes
-<a id="__codelineno-6-19" name="__codelineno-6-19"></a>    harden-dnssec-stripped: yes
-<a id="__codelineno-6-20" name="__codelineno-6-20"></a>    use-caps-for-id: no
-<a id="__codelineno-6-21" name="__codelineno-6-21"></a>    edns-buffer-size: 1232
-<a id="__codelineno-6-22" name="__codelineno-6-22"></a>    prefetch: yes
-<a id="__codelineno-6-23" name="__codelineno-6-23"></a>    num-threads: 1
-</code></pre></div></td></tr></table></div>
-<em>Note: Unbound is configured to run on port <code>5335</code> to avoid conflicting with Pi-hole's port <code>53</code>.</em>
-<hr>
-<h2 id="step-3-write-the-docker-compose-file">Step 3: Write the Docker Compose File<a class="headerlink" href="#step-3-write-the-docker-compose-file" title="Permanent link">¶</a></h2>
-<p>Now create the <code>docker-compose.yml</code> file to link both containers.</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>nano<span class="w"> </span>docker-compose.yml
-</code></pre></div></td></tr></table></div>
-<p>Add the following multi-container service definition:
-</p><div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-8-10">10</a></span>
-<span class="normal"><a href="#__codelineno-8-11">11</a></span>
-<span class="normal"><a href="#__codelineno-8-12">12</a></span>
-<span class="normal"><a href="#__codelineno-8-13">13</a></span>
-<span class="normal"><a href="#__codelineno-8-14">14</a></span>
-<span class="normal"><a href="#__codelineno-8-15">15</a></span>
-<span class="normal"><a href="#__codelineno-8-16">16</a></span>
-<span class="normal"><a href="#__codelineno-8-17">17</a></span>
-<span class="normal"><a href="#__codelineno-8-18">18</a></span>
-<span class="normal"><a href="#__codelineno-8-19">19</a></span>
-<span class="normal"><a href="#__codelineno-8-20">20</a></span>
-<span class="normal"><a href="#__codelineno-8-21">21</a></span>
-<span class="normal"><a href="#__codelineno-8-22">22</a></span>
-<span class="normal"><a href="#__codelineno-8-23">23</a></span>
-<span class="normal"><a href="#__codelineno-8-24">24</a></span>
-<span class="normal"><a href="#__codelineno-8-25">25</a></span>
-<span class="normal"><a href="#__codelineno-8-26">26</a></span>
-<span class="normal"><a href="#__codelineno-8-27">27</a></span>
-<span class="normal"><a href="#__codelineno-8-28">28</a></span>
-<span class="normal"><a href="#__codelineno-8-29">29</a></span>
-<span class="normal"><a href="#__codelineno-8-30">30</a></span>
-<span class="normal"><a href="#__codelineno-8-31">31</a></span>
-<span class="normal"><a href="#__codelineno-8-32">32</a></span>
-<span class="normal"><a href="#__codelineno-8-33">33</a></span>
-<span class="normal"><a href="#__codelineno-8-34">34</a></span>
-<span class="normal"><a href="#__codelineno-8-35">35</a></span>
-<span class="normal"><a href="#__codelineno-8-36">36</a></span>
-<span class="normal"><a href="#__codelineno-8-37">37</a></span>
-<span class="normal"><a href="#__codelineno-8-38">38</a></span>
-<span class="normal"><a href="#__codelineno-8-39">39</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"3"</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="nt">services</span><span class="p">:</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">  </span><span class="nt">unbound</span><span class="p">:</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvance/unbound:latest</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unbound</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./unbound:/opt/unbound/etc/unbound</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="w">      </span><span class="nt">private_net</span><span class="p">:</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12"></a><span class="w">        </span><span class="nt">ipv4_address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.2</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13"></a>
-<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="w">  </span><span class="nt">pihole</span><span class="p">:</span>
-<a id="__codelineno-8-15" name="__codelineno-8-15"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pihole/pihole:latest</span>
-<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pihole</span>
-<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
-<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"53:53/tcp"</span>
-<a id="__codelineno-8-20" name="__codelineno-8-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"53:53/udp"</span>
-<a id="__codelineno-8-21" name="__codelineno-8-21"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"80:80/tcp"</span>
-<a id="__codelineno-8-22" name="__codelineno-8-22"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<a id="__codelineno-8-23" name="__codelineno-8-23"></a><span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="s">'UTC'</span>
-<a id="__codelineno-8-24" name="__codelineno-8-24"></a><span class="w">      </span><span class="nt">WEBPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">'your_secure_password_here'</span><span class="w"> </span><span class="c1"># Change this password!</span>
-<a id="__codelineno-8-25" name="__codelineno-8-25"></a><span class="w">      </span><span class="nt">PIHOLE_DNS_</span><span class="p">:</span><span class="w"> </span><span class="s">'172.20.0.2#5335'</span>
-<a id="__codelineno-8-26" name="__codelineno-8-26"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-<a id="__codelineno-8-27" name="__codelineno-8-27"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pihole/etc-pihole:/etc/pihole</span>
-<a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pihole/etc-dnsmasq.d:/etc/dnsmasq.d</span>
-<a id="__codelineno-8-29" name="__codelineno-8-29"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
-<a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unbound</span>
-<a id="__codelineno-8-31" name="__codelineno-8-31"></a><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
-<a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="w">      </span><span class="nt">private_net</span><span class="p">:</span>
-<a id="__codelineno-8-33" name="__codelineno-8-33"></a><span class="w">        </span><span class="nt">ipv4_address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.3</span>
-<a id="__codelineno-8-34" name="__codelineno-8-34"></a>
-<a id="__codelineno-8-35" name="__codelineno-8-35"></a><span class="nt">networks</span><span class="p">:</span>
-<a id="__codelineno-8-36" name="__codelineno-8-36"></a><span class="w">  </span><span class="nt">private_net</span><span class="p">:</span>
-<a id="__codelineno-8-37" name="__codelineno-8-37"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span>
-<a id="__codelineno-8-38" name="__codelineno-8-38"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-8-39" name="__codelineno-8-39"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.0/16</span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span>
+<span class="normal"><a href="#__codelineno-6-37">37</a></span>
+<span class="normal"><a href="#__codelineno-6-38">38</a></span>
+<span class="normal"><a href="#__codelineno-6-39">39</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"3"</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">  </span><span class="nt">unbound</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvance/unbound:latest</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unbound</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./unbound:/opt/unbound/etc/unbound</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="w">      </span><span class="nt">private_net</span><span class="p">:</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="w">        </span><span class="nt">ipv4_address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.2</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="w">  </span><span class="nt">pihole</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pihole/pihole:latest</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pihole</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"192.168.1.42:53:53/tcp"</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"192.168.1.42:53:53/udp"</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"80:80/tcp"</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="s">'UTC'</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="w">      </span><span class="nt">WEBPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">'your_secure_password_here'</span><span class="w"> </span><span class="c1"># Change this password!</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">      </span><span class="nt">PIHOLE_DNS_</span><span class="p">:</span><span class="w"> </span><span class="s">'172.20.0.2#5335'</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pihole/etc-pihole:/etc/pihole</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pihole/etc-dnsmasq.d:/etc/dnsmasq.d</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unbound</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="w">      </span><span class="nt">private_net</span><span class="p">:</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a><span class="w">        </span><span class="nt">ipv4_address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.3</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="nt">networks</span><span class="p">:</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="w">  </span><span class="nt">private_net</span><span class="p">:</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.0.0/16</span>
 </code></pre></div></td></tr></table></div>
 <hr>
 <h2 id="step-4-build-and-start-the-services">Step 4: Build and Start the Services<a class="headerlink" href="#step-4-build-and-start-the-services" title="Permanent link">¶</a></h2>
 <p>Start the containers in detached (background) mode:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div></td></tr></table></div>
 <p>Verify that both containers are running:
-</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>docker<span class="w"> </span>ps
+</p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>docker<span class="w"> </span>ps
 </code></pre></div></td></tr></table></div>
 <h3 id="accessing-the-web-dashboard">Accessing the Web Dashboard<a class="headerlink" href="#accessing-the-web-dashboard" title="Permanent link">¶</a></h3>
 <p>Open a web browser on your computer and navigate to <code>http://your-pi-ip/admin</code>. Log in using the password you set in the <code>WEBPASSWORD</code> field of the compose file.</p>
@@ -11684,7 +11700,7 @@
 <p>To verify that Pi-hole is successfully routing DNS queries recursively through Unbound:</p>
 <ol>
 <li>Open your terminal on your PC and run:
-   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>nslookup<span class="w"> </span>pi-hole.net<span class="w"> </span>your-pi-ip
+   <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>nslookup<span class="w"> </span>pi-hole.net<span class="w"> </span>your-pi-ip
 </code></pre></div></td></tr></table></div></li>
 <li>In the Pi-hole dashboard, go to <strong>Settings</strong> &gt; <strong>DNS</strong>. You should see that "Custom 1 (IPv4)" is checked and points to <code>172.20.0.2#5335</code> (our Unbound container).</li>
 </ol>
@@ -11700,7 +11716,7 @@
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Containers fail to start (port 53 in use)</strong>:<ul>
-<li>Double check if <code>systemd-resolved</code> was disabled properly by running <code>sudo lsof -i :53</code>. If another DNS server like <code>dnsmasq</code> is running, stop it with <code>sudo systemctl stop dnsmasq</code>.</li>
+<li>Check which process owns the intended address on TCP or UDP. <a href="../raspberry_pi_dns_port_53_already_in_use/#find-what-is-using-port-53">Find what is using port 53</a></li>
 </ul>
 </li>
 <li><strong>DNS queries are failing (cannot access internet)</strong>:<ul>
@@ -11730,7 +11746,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 1, 2026 09:33:26 JST">2026-12-01</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 1, 2026 22:48:03 JST">2026-12-01</span>
   </span>
 
     
@@ -11767,7 +11783,7 @@
           <li><a href="../how_to_build_a_network-wide_ad_blocker_with_raspberry_pi_and_pi-hole/">Previous: Raspberry Pi Pi-hole Network Ad Blocker</a></li>
         
         
-          <li><a href="../secure_remote_access_to_raspberry_pi_using_tailscale__no_port_forwarding_/">Next: Raspberry Pi Tailscale: No Port Forwarding</a></li>
+          <li><a href="../raspberry_pi_dns_port_53_already_in_use/">Next: Fix DNS Port 53 Already in Use on Raspberry Pi</a></li>
         
         <li><a href="https://ohyaan.github.io/">Explore all Raspberry Pi tutorials and projects</a></li>
       </ul>
