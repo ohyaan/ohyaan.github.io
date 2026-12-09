@@ -10096,6 +10096,8 @@
       
         
       
+        
+      
     
     
       
@@ -10140,6 +10142,28 @@
   
   <span class="md-ellipsis">
     Raspberry Pi get_throttled: Decode 0x50000 and Undervoltage
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_vcgencmd_command_not_found/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fix vcgencmd Command Not Found on Raspberry Pi
     
   </span>
   
@@ -12063,26 +12087,9 @@
 <p>A missing zone is an unavailable reading, not 0°C. Do not substitute zero in a monitoring script when reading fails.</p>
 <h2 id="fix-temperature-reading-errors">Fix temperature reading errors<a class="headerlink" href="#fix-temperature-reading-errors" title="Permanent link">¶</a></h2>
 <h3 id="vcgencmd-command-not-found">vcgencmd: command not found<a class="headerlink" href="#vcgencmd-command-not-found" title="Permanent link">¶</a></h3>
-<p>Check the OS and executable before installing anything:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
-<span class="normal"><a href="#__codelineno-6-2">2</a></span>
-<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>cat<span class="w"> </span>/etc/os-release
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vcgencmd
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a>apt-cache<span class="w"> </span>policy<span class="w"> </span>raspi-utils
-</code></pre></div></td></tr></table></div>
-<p>On current Raspberry Pi OS, check the candidate from the configured Raspberry Pi repositories, then install the utility package if needed:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
-<span class="normal"><a href="#__codelineno-7-2">2</a></span>
-<span class="normal"><a href="#__codelineno-7-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
-<a id="__codelineno-7-2" name="__codelineno-7-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>raspi-utils
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a>vcgencmd<span class="w"> </span>measure_temp
-</code></pre></div></td></tr></table></div>
-<p>The <a href="https://github.com/raspberrypi/utils">Raspberry Pi utils project</a> includes vcgencmd. Package names and firmware access can differ on Ubuntu, Armbian, older images, or inside a container. Do not add unrelated distribution repositories just to obtain this command; use the kernel sensor interface when available.</p>
+<p>Check the executable path and the OS package with the <a href="../raspberry_pi_vcgencmd_command_not_found/">vcgencmd command not found guide</a>. If you only need the temperature, <a href="#read-cpu-temperature-without-vcgencmd">read the Linux thermal sensor</a>.</p>
 <h3 id="permission-denied-or-firmware-access-fails">Permission denied or firmware access fails<a class="headerlink" href="#permission-denied-or-firmware-access-fails" title="Permanent link">¶</a></h3>
-<p>Try the read once with sudo to distinguish permissions from an absent interface:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>sudo<span class="w"> </span>vcgencmd<span class="w"> </span>measure_temp
-</code></pre></div></td></tr></table></div>
-<p>If that succeeds while the ordinary command fails, inspect the image's device/group configuration. If it also fails, check whether you are on the Pi host, not a container lacking host devices. Do not grant a container privileged access merely to obtain a temperature reading.</p>
+<p>Check which firmware device the command can see and whether the account can open it. <a href="../raspberry_pi_vcgencmd_command_not_found/#fix-cant-open-device-file">Fix Can't open device file</a></p>
 <h3 id="thermal_zone0temp-no-such-file-or-directory">thermal_zone0/temp: No such file or directory<a class="headerlink" href="#thermal_zone0temp-no-such-file-or-directory" title="Permanent link">¶</a></h3>
 <p>List zones and their types as shown above. If no suitable sensor exists, inspect the host kernel and OS support. Renaming a file or inventing a fallback temperature will not restore the sensor.</p>
 <h3 id="temperature-appears-stuck-or-implausible">Temperature appears stuck or implausible<a class="headerlink" href="#temperature-appears-stuck-or-implausible" title="Permanent link">¶</a></h3>
@@ -12124,45 +12131,45 @@
 <p>Check airflow and thermal-pad contact according to the cooler's instructions. A fan improves neither a bad power supply nor an unrelated storage bottleneck.</p>
 <h2 id="a-local-temperature-warning-without-extra-packages">A local temperature warning without extra packages<a class="headerlink" href="#a-local-temperature-warning-without-extra-packages" title="Permanent link">¶</a></h2>
 <p>Download <a href="../examples/cooling/temperature_check.py">temperature_check.py</a>. It reads one confirmed thermal-zone file and prints JSON. It requires Python 3, not root, a webhook, a database, or a Python package installation.</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
-<span class="normal"><a href="#__codelineno-9-2">2</a></span>
-<span class="normal"><a href="#__codelineno-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>python3<span class="w"> </span>temperature_check.py<span class="w"> </span>--warning<span class="w"> </span><span class="m">75</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="c1"># Select another zone only after identifying its type.</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3"></a>python3<span class="w"> </span>temperature_check.py<span class="w"> </span>--temperature-file<span class="w"> </span>/sys/class/thermal/thermal_zone1/temp<span class="w"> </span>--warning<span class="w"> </span><span class="m">75</span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>python3<span class="w"> </span>temperature_check.py<span class="w"> </span>--warning<span class="w"> </span><span class="m">75</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="c1"># Select another zone only after identifying its type.</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>python3<span class="w"> </span>temperature_check.py<span class="w"> </span>--temperature-file<span class="w"> </span>/sys/class/thermal/thermal_zone1/temp<span class="w"> </span>--warning<span class="w"> </span><span class="m">75</span>
 </code></pre></div></td></tr></table></div>
 <p>Exit status is 0 below the selected warning, 1 at or above it, and 2 when a read or argument fails. Non-numeric, NaN, and infinite readings are rejected rather than treated as a cool board.</p>
 <p>Example output for a synthetic 78°C reading:</p>
-<div class="language-json highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature_c"</span><span class="p">:</span><span class="w"> </span><span class="mf">78.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"warning_c"</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span><span class="p">}</span>
+<div class="language-json highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature_c"</span><span class="p">:</span><span class="w"> </span><span class="mf">78.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"warning_c"</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>The warning is local output, not an email, SMS, or chat notification. If you integrate it into monitoring, add cooldown, recovery notifications, and a separate sensor-error alert. Treating every nonzero status as “too hot” would confuse read failures with real warnings.</p>
 <p>For systemd integration, explicitly account for status 1 being an intentional warning. Do not attach automatic restarts or shutdown actions to an unreviewed exit code.</p>
 <p>The <a href="../examples/cooling/test_temperature_check.py">fixture tests</a> exercise conversion, threshold boundaries, custom settings, missing files, and invalid input:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
-<span class="normal"><a href="#__codelineno-11-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="c1"># Keep the checker and test file in the same directory.</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2"></a>python3<span class="w"> </span>test_temperature_check.py
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1"># Keep the checker and test file in the same directory.</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>python3<span class="w"> </span>test_temperature_check.py
 </code></pre></div></td></tr></table></div>
 <p>They run on a regular computer; they are not validation of a Pi sensor or cooler.</p>
 <h2 id="log-a-short-cooling-check">Log a short cooling check<a class="headerlink" href="#log-a-short-cooling-check" title="Permanent link">¶</a></h2>
 <p>A bounded foreground capture avoids a root service and an unbounded log:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-12-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1"># Capture 30 samples at two-second intervals in a new local file.</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="nv">sample_log</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>./pi-thermal-XXXXXX.log<span class="k">)</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="k">for</span><span class="w"> </span>sample<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">30</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">    </span>date<span class="w"> </span>-Iseconds
-<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">    </span>vcgencmd<span class="w"> </span>measure_temp
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">    </span>vcgencmd<span class="w"> </span>get_throttled
-<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">    </span>vcgencmd<span class="w"> </span>measure_clock<span class="w"> </span>arm
-<a id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="w">    </span>sleep<span class="w"> </span><span class="m">2</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="k">done</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$sample_log</span><span class="s2">"</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'Saved readings to %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$sample_log</span><span class="s2">"</span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1"># Capture 30 samples at two-second intervals in a new local file.</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="nv">sample_log</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>./pi-thermal-XXXXXX.log<span class="k">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="k">for</span><span class="w"> </span>sample<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">30</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="w">    </span>date<span class="w"> </span>-Iseconds
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="w">    </span>vcgencmd<span class="w"> </span>measure_temp
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="w">    </span>vcgencmd<span class="w"> </span>get_throttled
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="w">    </span>vcgencmd<span class="w"> </span>measure_clock<span class="w"> </span>arm
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">    </span>sleep<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="k">done</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$sample_log</span><span class="s2">"</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'Saved readings to %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$sample_log</span><span class="s2">"</span>
 </code></pre></div></td></tr></table></div>
 <p>Run your ordinary application while capturing. Use <code>less "$sample_log"</code> to compare the samples around the slowdown. If a command fails, its error appears in the terminal, so check for missing readings before interpreting the file. Repeat with the same workload and one cooling change. For ongoing monitoring, see the <a href="../how_to_monitor_raspberry_pi_performance_with_prometheus_and_grafana/">Prometheus and Grafana guide</a>.</p>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
