@@ -106,7 +106,7 @@
     <meta property="article:published_time" content="2026-10-02">
   
   
-    <meta property="article:modified_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-09">
   
 
   <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-10-02",
-    "dateModified": "2026-12-01"
+    "dateModified": "2026-12-09"
   }
   </script>
   <script type="application/ld+json">
@@ -10238,6 +10238,8 @@
       
         
       
+        
+      
     
     
       
@@ -10788,6 +10790,28 @@
   
   <span class="md-ellipsis">
     Raspberry Pi Memory Pressure, ZRAM, and OOM Diagnosis
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_oom_killed_exit_137/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi OOM Killed and Exit Code 137
     
   </span>
   
@@ -12246,7 +12270,7 @@
 <a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">  </span>--property<span class="o">=</span>MemoryCurrent<span class="w"> </span>--property<span class="o">=</span>MemoryMax
 </code></pre></div></td></tr></table></div>
 <p>A service can hit its cgroup memory limit even when the whole Pi has free memory. Increasing <code>LimitMEMLOCK</code> does not increase <code>MemoryMax</code> or the board's physical RAM. If the model only works unlocked and starts thrashing under load, reduce the model size, context, or concurrent workload before enabling locks. See the <a href="../raspberry_pi_memory_pressure_zram_oom_benchmark/">memory-pressure and OOM guide</a>.</p>
-<p><code>Killed</code> or exit status <strong>137</strong> can mean SIGKILL, but not why the signal was sent. Correlate the timestamp and victim PID with kernel logs and the unit's result; an administrator or another policy can also terminate a process. A <code>Result=oom-kill</code> result or matching kernel OOM report is stronger evidence than an exit code alone. Missing journal access or absent records do not prove that no OOM occurred. Do not deliberately trigger OOM on the working Pi to test this page.</p>
+<p><code>Killed</code> or exit status <strong>137</strong> can indicate SIGKILL. Confirm what sent the signal with the <a href="../raspberry_pi_oom_killed_exit_137/">Raspberry Pi OOM and exit code 137 guide</a>, which shows the kernel, systemd, and Docker checks.</p>
 <h2 id="record-whether-the-change-helped">Record whether the change helped<a class="headerlink" href="#record-whether-the-change-helped" title="Permanent link">¶</a></h2>
 <p>Compare the same requests with unlocked and locked runs. Record the llama.cpp revision, loading mode, model checksum, context, concurrency, startup time, request latency, <code>VmLck</code>, peak memory, and thermal/power state. Separate a cold first load from a cached repeat. Retain the setting only when it improves the deployment's measured behaviour without starving other services.</p>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
@@ -12278,7 +12302,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 1, 2026 13:30:03 JST">2026-12-01</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 9, 2026 22:03:00 JST">2026-12-09</span>
   </span>
 
     
