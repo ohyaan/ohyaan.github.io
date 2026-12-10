@@ -16,7 +16,7 @@
         <link rel="prev" href="../google_chrome_arm64_raspberry_pi_update_uninstall/">
       
       
-        <link rel="next" href="../raspberry_pi_chrome_arm64_chromium_firefox_benchmark/">
+        <link rel="next" href="../raspberry_pi_chromium_profile_in_use/">
       
       
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../feed_rss_created.xml">
@@ -106,7 +106,7 @@
     <meta property="article:published_time" content="2026-08-04">
   
   
-    <meta property="article:modified_time" content="2026-08-27">
+    <meta property="article:modified_time" content="2026-12-10">
   
 
   <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-08-27"
+    "dateModified": "2026-12-10"
   }
   </script>
   <script type="application/ld+json">
@@ -11528,6 +11528,8 @@
       
         
       
+        
+      
     
     
       
@@ -11815,6 +11817,28 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_chromium_profile_in_use/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fix Chromium Profile in Use on Raspberry Pi
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -12339,12 +12363,10 @@
 </code></pre></div></td></tr></table></div>
 <p>Do not create a desktop launcher with <code>--no-sandbox</code>, especially for normal web browsing.</p>
 <h2 id="fix-a-locked-or-damaged-profile-safely">Fix a locked or damaged profile safely<a class="headerlink" href="#fix-a-locked-or-damaged-profile-safely" title="Permanent link">¶</a></h2>
-<p>First stop Chrome and confirm no process remains:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
-<span class="normal"><a href="#__codelineno-17-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>pkill<span class="w"> </span>-TERM<span class="w"> </span>-x<span class="w"> </span>chrome<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-f<span class="w"> </span><span class="s1">'/opt/google/chrome|google-chrome'</span>
+<p>First quit Chrome from its menu and check for any remaining browser processes:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>pgrep<span class="w"> </span>-a<span class="w"> </span>-f<span class="w"> </span><span class="s1">'/opt/google/chrome|google-chrome'</span>
 </code></pre></div></td></tr></table></div>
-<p>Do not remove lock files while another Chrome process uses the profile. Test with a temporary empty profile that does not overwrite the existing one:</p>
+<p>If Chrome says a profile is in use, <a href="../raspberry_pi_chromium_profile_in_use/#find-the-profile-lock-and-check-its-owner">check its lock hostname and process ID</a>. To investigate other startup errors, test with a temporary empty Chrome profile:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
 <span class="normal"><a href="#__codelineno-18-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="nv">temporary_profile</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2"></a>google-chrome-stable<span class="w"> </span>--user-data-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$temporary_profile</span><span class="s2">"</span>
@@ -12488,7 +12510,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="August 27, 2026 22:17:52 JST">2026-08-27</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 14:24:48 JST">2026-12-10</span>
   </span>
 
     
@@ -12525,7 +12547,7 @@
           <li><a href="../google_chrome_arm64_raspberry_pi_update_uninstall/">Previous: Update or Uninstall Google Chrome ARM64 on Raspberry Pi</a></li>
         
         
-          <li><a href="../raspberry_pi_chrome_arm64_chromium_firefox_benchmark/">Next: Raspberry Pi: Chrome vs Chromium vs Firefox</a></li>
+          <li><a href="../raspberry_pi_chromium_profile_in_use/">Next: Fix Chromium Profile in Use on Raspberry Pi</a></li>
         
         <li><a href="https://ohyaan.github.io/">Explore all Raspberry Pi tutorials and projects</a></li>
       </ul>
