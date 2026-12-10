@@ -106,7 +106,7 @@
     <meta property="article:published_time" content="2026-10-31">
   
   
-    <meta property="article:modified_time" content="2026-10-31">
+    <meta property="article:modified_time" content="2026-12-10">
   
 
   <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-10-31",
-    "dateModified": "2026-10-31"
+    "dateModified": "2026-12-10"
   }
   </script>
   <script type="application/ld+json">
@@ -10212,6 +10212,8 @@
       
         
       
+        
+      
     
     
       
@@ -10564,6 +10566,28 @@
   
   <span class="md-ellipsis">
     Run a Python Script at Boot on Raspberry Pi
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tips/raspberry_pi_systemd_200_chdir/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fix systemd status=200/CHDIR on Raspberry Pi
     
   </span>
   
@@ -12219,6 +12243,7 @@
 <p>Private temporary paths do not hide the rest of your home, revoke inherited file descriptors, or create a VM. A different program running directly as your user retains your user's access. This is a cooperative demonstration of specific restrictions, not a safe environment for running hostile code.</p>
 <p>For a real logger, decide its dedicated account, required device access and data ownership as well. Settings such as <code>ProtectSystem</code>, <code>ProtectHome</code> and <code>StateDirectory</code> can help build a broader policy, but do not paste them into working services without checking their dependencies and testing recovery. Never mount private keys or a container-management socket merely to make a program start. The <a href="../../../tips/managing_your_program_as_a_systemd_daemon/">systemd service guide</a> covers persistent service setup separately.</p>
 <h2 id="failures-and-cleanup">Failures and cleanup<a class="headerlink" href="#failures-and-cleanup" title="Permanent link">¶</a></h2>
+<p><code>200/CHDIR</code> points to a failed change of directory during startup. <a href="../../../tips/raspberry_pi_systemd_200_chdir/#verify-the-directory-as-the-service-account">Check the loaded path and what the service account can see</a>.</p>
 <p><code>226/NAMESPACE</code>, permission errors during setup, or a missing user bus mean stop and inspect the exact error. The <code>@mount</code> syscall filter also requires kernel/systemd support. Do not remove restrictions just to obtain a green result.</p>
 <p>The command creates no persistent unit. On success it removes its samples; on failure <code>set -e</code> stops before the final <code>PASS</code>, and the printed practice directory/host marker may remain. Inspect those exact paths, remove only the three known sample files when present, then remove their empty directories. Do not use recursive deletion of <code>/tmp</code> or your runtime directory. The service's private temporary files are cleaned up after the service stops; the host marker is a separate file.</p>
 <p><strong>Checkpoint:</strong> why is a readable settings file still unsuitable for a secret the service must not learn? Why can your shell write the file after the service was denied?</p>
@@ -12246,7 +12271,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="October 31, 2026 17:16:19 JST">2026-10-31</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 15:15:12 JST">2026-12-10</span>
   </span>
 
     
