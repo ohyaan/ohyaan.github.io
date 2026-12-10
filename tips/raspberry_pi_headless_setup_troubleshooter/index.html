@@ -8361,6 +8361,8 @@
       
         
       
+        
+      
     
     
       
@@ -8735,6 +8737,28 @@
   
   <span class="md-ellipsis">
     Fix SSH Connection Refused on Raspberry Pi
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_ssh_permission_denied_publickey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi SSH Permission Denied (publickey)
     
   </span>
   
@@ -12210,7 +12234,7 @@
 </tr>
 <tr>
 <td><code>Permission denied (publickey)</code></td>
-<td>Username, offered key, server file permissions</td>
+<td><a href="../raspberry_pi_ssh_permission_denied_publickey/">Username, offered key, and server file permissions</a></td>
 <td>Enabling password login before recovery is tested</td>
 </tr>
 <tr>
@@ -12272,36 +12296,13 @@
 <p>If the adapter or network name does not appear, <a href="../raspberry_pi_wifi_not_showing_up/">check the radio block and WLAN country at the Pi console</a>.</p>
 <p>If the connection works initially but drops after an idle period, check association and compare the profile's power-saving settings. <a href="../raspberry_pi_wifi_power_save/">Check Wi-Fi power saving</a></p>
 <h2 id="ssh-key-checks">SSH key checks<a class="headerlink" href="#ssh-key-checks" title="Permanent link">¶</a></h2>
-<p>On the client:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
-<span class="normal"><a href="#__codelineno-3-2">2</a></span>
-<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>ssh<span class="w"> </span>-G<span class="w"> </span>&lt;username&gt;@&lt;known-ip&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(user|hostname|identityfile) '</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a>ssh-add<span class="w"> </span>-L
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a>ssh<span class="w"> </span>-vv<span class="w"> </span>&lt;username&gt;@&lt;known-ip&gt;
-</code></pre></div></td></tr></table></div>
-<p>On the Raspberry Pi console:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span>
-<span class="normal"><a href="#__codelineno-4-3">3</a></span>
-<span class="normal"><a href="#__codelineno-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>getent<span class="w"> </span>passwd<span class="w"> </span>&lt;username&gt;
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a>namei<span class="w"> </span>-l<span class="w"> </span>/home/&lt;username&gt;/.ssh/authorized_keys
-<a id="__codelineno-4-3" name="__codelineno-4-3"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t
-<a id="__codelineno-4-4" name="__codelineno-4-4"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-b<span class="w"> </span>--no-pager<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-50
-</code></pre></div></td></tr></table></div>
-<p>The <code>.ssh</code> directory normally needs mode <code>700</code> and <code>authorized_keys</code> mode <code>600</code>, owned by the target user. Fix only the intended account after verifying the path:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
-<span class="normal"><a href="#__codelineno-5-2">2</a></span>
-<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>&lt;username&gt;:&lt;username&gt;<span class="w"> </span>/home/&lt;username&gt;/.ssh
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/home/&lt;username&gt;/.ssh
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/home/&lt;username&gt;/.ssh/authorized_keys
-</code></pre></div></td></tr></table></div>
-<p>Keep a working console or second SSH session open before changing authentication policy.</p>
+<p>Keep a working console or SSH session open. <a href="../raspberry_pi_ssh_permission_denied_publickey/">Verify the client identity and the matching public key on the Pi</a> before changing authentication settings or file permissions.</p>
 <h2 id="host-key-warnings-require-identity-verification">Host-key warnings require identity verification<a class="headerlink" href="#host-key-warnings-require-identity-verification" title="Permanent link">¶</a></h2>
 <p>A changed host key can be expected after re-imaging, but it can also indicate that an address now belongs to another device or that a connection is being intercepted. Compare the fingerprint on the Raspberry Pi console:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>sudo<span class="w"> </span>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo<span class="w"> </span>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
 </code></pre></div></td></tr></table></div>
 <p>Only after confirming the device and fingerprint should you remove the old client entry:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>ssh-keygen<span class="w"> </span>-R<span class="w"> </span>pi-lab.local
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>ssh-keygen<span class="w"> </span>-R<span class="w"> </span>pi-lab.local
 </code></pre></div></td></tr></table></div>
 <p>Use the name from your warning in place of <code>pi-lab.local</code>. Reconnect and compare the newly presented fingerprint before accepting it. See the <a href="../raspberry_pi_ssh_host_key_changed/">SSH host key changed guide</a> for custom ports, aliases and known_hosts files.</p>
 <h2 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">¶</a></h2>
@@ -12345,7 +12346,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 11:55:34 JST">2026-12-10</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 15:23:10 JST">2026-12-10</span>
   </span>
 
     
