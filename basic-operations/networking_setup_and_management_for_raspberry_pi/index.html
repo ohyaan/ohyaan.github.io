@@ -10309,6 +10309,8 @@
       
         
       
+        
+      
     
     
       
@@ -10419,6 +10421,28 @@
   
   <span class="md-ellipsis">
     Fix Raspberry Pi Time Not Syncing After Boot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tips/raspberry_pi_curl_error_60/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fix curl Error 60 on Raspberry Pi
     
   </span>
   
@@ -12261,6 +12285,7 @@
 <p>Use your actual interface name. <code>getent</code> uses the system's name-service configuration, which is useful for testing what applications can resolve.</p>
 <p><strong>Interpret the result:</strong> address rows mean this hostname resolved through the system's name-service path; <code>STREAM</code> and <code>DGRAM</code> rows describe socket types, not duplicate DNS failures. No rows or a lookup error means resolution did not return a usable result. Repeat with the hostname from the failing application or APT error, not its full <code>https://...</code> URL. One working hostname does not prove every domain works.</p>
 <p>If only name lookup fails, inspect the active profile's DNS entries and <code>/etc/resolv.conf</code> target. If those point to your router or Pi-hole, check that resolver's availability before changing the Pi. If names resolve but HTTPS fails, check the application's actual error, clock, certificate and endpoint instead of replacing DNS servers. The <a href="https://man7.org/linux/man-pages/man1/getent.1.html"><code>getent</code> reference</a> explains the system lookup path; it is not a direct query to a particular DNS server.</p>
+<p>If curl reports a certificate verification error, <a href="../../tips/raspberry_pi_curl_error_60/">check the certificate name, dates, and issuer</a>.</p>
 <p><code>resolvectl</code> is appropriate <strong>only when systemd-resolved is installed and active</strong>. It was absent on the available Pi 4B despite working DNS, so this course does not require it or recommend installing it as a generic repair.</p>
 <p>If a domain is blocked only when you specify Pi-hole or AdGuard Home directly, <a href="../../tips/raspberry_pi_pi_hole_not_blocking_ads/">compare the client and browser DNS paths</a>.</p>
 <p>To test the path independently of names, inspect <code>ip route</code> and substitute its actual gateway address below:</p>
@@ -12384,7 +12409,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 19:42:53 JST">2026-12-10</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 20:28:17 JST">2026-12-10</span>
   </span>
 
     
