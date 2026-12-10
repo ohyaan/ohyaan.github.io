@@ -16,7 +16,7 @@
         <link rel="prev" href="../home_lab__self-hosted_monitoring_dashboard_on_raspberry_pi_5/">
       
       
-        <link rel="next" href="../network_attached_storage__nas__setup_guide/">
+        <link rel="next" href="../raspberry_pi_check_boot_drive/">
       
       
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../feed_rss_created.xml">
@@ -106,7 +106,7 @@
     <meta property="article:published_time" content="2026-06-03">
   
   
-    <meta property="article:modified_time" content="2026-11-28">
+    <meta property="article:modified_time" content="2026-12-10">
   
 
   <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +143,7 @@
       "logo": {"@type": "ImageObject", "url": "https://ohyaan.github.io/images/COLOUR-Raspberry-Pi-Symbol-Registered-300x300.png"}
     },
     "datePublished": "2026-06-03",
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-12-10"
   }
   </script>
   <script type="application/ld+json">
@@ -11149,6 +11149,8 @@
       
         
       
+        
+      
     
     
       
@@ -11329,6 +11331,28 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../raspberry_pi_check_boot_drive/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Check Raspberry Pi Boot Drive: SD, USB or NVMe
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -12239,7 +12263,7 @@
 </code></pre></div></td></tr></table></div>
 <p>Set <code>PCIE_PROBE</code> in the EEPROM editor. The <code>dtparam=pciex1</code> line from the detection step belongs in <code>config.txt</code>. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#boot-from-pcie">Raspberry Pi PCIe boot instructions</a></p>
 <h2 id="confirm-that-the-pi-booted-from-nvme">Confirm that the Pi booted from NVMe<a class="headerlink" href="#confirm-that-the-pi-booted-from-nvme" title="Permanent link">¶</a></h2>
-<p>On the running Pi, check the source of each mount and compare it with the device tree:</p>
+<p>On the running Pi, check the source of each mount:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
 <span class="normal"><a href="#__codelineno-4-2">2</a></span>
 <span class="normal"><a href="#__codelineno-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>findmnt<span class="w"> </span>--mountpoint<span class="w"> </span>/<span class="w"> </span>-o<span class="w"> </span>TARGET,SOURCE,FSTYPE
@@ -12268,7 +12292,7 @@
 </tr>
 </tbody>
 </table>
-<p>The mount checks identify what Linux is using. To verify that the SSD can boot on its own, shut down, disconnect power, and remove the microSD and any other bootable media. Start the Pi again and repeat the checks. Keep the working card for recovery.</p>
+<p>The mount checks identify what Linux is using. To confirm which medium supplied the kernel, <a href="../raspberry_pi_check_boot_drive/#read-the-boot-mode-the-firmware-actually-used">read the firmware boot mode</a>. To verify that the SSD can boot on its own, shut down, disconnect power, and remove the microSD and any other bootable media. Start the Pi again and repeat the checks. Keep the working card for recovery.</p>
 <h2 id="optional-enable-pcie-gen-3">Optional: Enable PCIe Gen 3<a class="headerlink" href="#optional-enable-pcie-gen-3" title="Permanent link">¶</a></h2>
 <p>The Pi 5 defaults to Gen 2. Raspberry Pi documents a Gen 3 override and warns that the board is uncertified for that mode. Try it only after the SSD boots reliably at Gen 2. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#pcie-gen-3-0">Raspberry Pi PCIe speed documentation</a></p>
 <ol>
@@ -12423,7 +12447,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 28, 2026 09:23:32 JST">2026-11-28</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 10, 2026 22:08:36 JST">2026-12-10</span>
   </span>
 
     
@@ -12460,7 +12484,7 @@
           <li><a href="../home_lab__self-hosted_monitoring_dashboard_on_raspberry_pi_5/">Previous: Home Lab: Self-Hosted Monitoring Dashboard on Raspberry Pi 5</a></li>
         
         
-          <li><a href="../network_attached_storage__nas__setup_guide/">Next: Raspberry Pi NAS Setup: Share Files with Samba</a></li>
+          <li><a href="../raspberry_pi_check_boot_drive/">Next: Check Raspberry Pi Boot Drive: SD, USB or NVMe</a></li>
         
         <li><a href="https://ohyaan.github.io/">Explore all Raspberry Pi tutorials and projects</a></li>
       </ul>
