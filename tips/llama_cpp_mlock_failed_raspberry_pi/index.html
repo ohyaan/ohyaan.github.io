@@ -12491,9 +12491,9 @@
 <p>Compare the same requests with unlocked and locked runs. Record the llama.cpp revision, loading mode, model checksum, context, concurrency, startup time, request latency, <code>VmLck</code>, peak memory, and thermal/power state. Separate a cold first load from a cached repeat. Retain the setting only when it improves the deployment's measured behaviour without starving other services.</p>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../local_llm_optimization_with_llama.cpp_-_on-device_ai/">Build and benchmark llama.cpp on Raspberry Pi</a></li>
-<li><a href="../raspberry_pi_memory_pressure_zram_oom_benchmark/">Measure memory pressure, ZRAM, and OOM events</a></li>
-<li><a href="../managing_your_program_as_a_systemd_daemon/">Manage a program as a systemd service</a></li>
+<li><strong>The same prompt now runs with or without locking.</strong> <a href="../local_llm_optimization_with_llama.cpp_-_on-device_ai/#benchmark-prompt-and-generation-speed">Benchmark prompt processing and token generation separately</a>.</li>
+<li><strong>The process was killed instead of returning a lock error.</strong> <a href="../raspberry_pi_oom_killed_exit_137/">Look for kernel or service OOM evidence</a> before raising the lock limit.</li>
+<li><strong>The command works in a shell but fails as a service.</strong> <a href="../managing_your_program_as_a_systemd_daemon/">Check how the systemd unit runs and logs the command</a>.</li>
 </ul>
 <p><strong>Checkpoint:</strong> why can a lock request fail while RAM remains available? Why does a shell's <code>ulimit</code> not describe a separately managed service?</p></div>
 

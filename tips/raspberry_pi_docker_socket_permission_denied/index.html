@@ -11550,6 +11550,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#once-the-client-reaches-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      Once the client reaches Docker
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12212,7 +12221,13 @@
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-un<span class="k">)</span><span class="s2">"</span>
 </code></pre></div></td></tr></table></div>
 <p>Sign out and sign in again, then confirm that <code>id -nG</code> includes <code>docker</code> and <code>docker version</code> shows the server. Keep the socket restricted to the accounts authorized to manage the daemon. To run a daemon under your ordinary account, follow the separate rootless setup and use its context. <a href="https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user">Docker Linux post-installation steps</a>, <a href="https://docs.docker.com/engine/security/rootless/">Docker rootless setup</a></p>
-<p>Once the connection works, retry the original command from the same login. If it was part of a Compose setup, return to the <a href="../how_to_build_a_raspberry_pi_home_media_server_with_plex_and_jellyfin/#create-a-small-media-library">Jellyfin media server guide</a>. See <a href="../../security/isolation/docker_isolation/">Docker isolation boundaries</a> for what access to the daemon permits.</p></div>
+<h2 id="once-the-client-reaches-docker">Once the client reaches Docker<a class="headerlink" href="#once-the-client-reaches-docker" title="Permanent link">¶</a></h2>
+<p>Retry the original command from the same login and context.</p>
+<ul>
+<li><strong>You were setting up Jellyfin.</strong> <a href="../how_to_build_a_raspberry_pi_home_media_server_with_plex_and_jellyfin/#create-a-small-media-library">Create and scan a small media library</a> to verify what the container can read.</li>
+<li><strong>A service account needs to run the command.</strong> <a href="../../security/isolation/docker_isolation/">Review what Docker daemon access permits</a> before granting that account access.</li>
+<li><strong>The command now runs but the container exits with 137.</strong> <a href="../raspberry_pi_oom_killed_exit_137/#check-a-docker-container-that-exited-with-137">Check whether Docker recorded an OOM kill</a>.</li>
+</ul></div>
 
 
 

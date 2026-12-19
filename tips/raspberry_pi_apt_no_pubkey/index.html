@@ -10434,6 +10434,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#after-retrying-the-same-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      After retrying the same source
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12213,7 +12222,12 @@
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
 </code></pre></div></td></tr></table></div>
 <p>Check the repository that originally failed. Other repositories can update successfully even while that one still has a signature error.</p>
-<p>On a Pi 4B with Trixie and APT 3.0.3, a disposable signed repository failed with <code>Missing key</code> when its <code>Signed-By</code> file held a different key. Switching to the correct key made the same index pass signature verification. If your error concerns the Release file's <strong>date</strong>, <a href="../raspberry_pi_apt_release_file_not_valid_yet/">check the system clock and repository timestamps</a>.</p></div>
+<p>On a Pi 4B with Trixie and APT 3.0.3, a disposable signed repository failed with <code>Missing key</code> when its <code>Signed-By</code> file held a different key. Switching to the correct key made the same index pass signature verification.</p>
+<h2 id="after-retrying-the-same-source">After retrying the same source<a class="headerlink" href="#after-retrying-the-same-source" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>APT now reports a Release file date error.</strong> <a href="../raspberry_pi_apt_release_file_not_valid_yet/">Check the clock and the repository timestamps</a>.</li>
+<li><strong>The failing source came from a Bookworm installation.</strong> <a href="../raspberry_pi_os_trixie_migration_guide__safe_upgrade_from_bookworm/">Review which repositories and services to restore when moving to Trixie</a> before mixing packages from different releases.</li>
+</ul></div>
 
 
 
