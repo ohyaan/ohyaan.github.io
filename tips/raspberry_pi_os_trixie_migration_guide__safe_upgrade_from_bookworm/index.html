@@ -10602,6 +10602,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#after-the-cutover" class="md-nav__link">
+    <span class="md-ellipsis">
+      After the cutover
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12437,7 +12446,12 @@
 <p>For services used outside the LAN, run the same functional check from the intended remote client. Write down the final data sync, downtime window, and when you would roll back.</p>
 <p>For cutover, stop writers on the old system, take and verify the final application backups, and restore the final changes on the new installation. Keep the old system stopped before moving its hostname/IP or enabling the replacement's production jobs. Never let both installations write to the same data store unintentionally.</p>
 <p><strong>Rollback is easiest before the replacement accepts new data.</strong> Shut it down, reconnect the unchanged old boot disk, and restore the prior network identity as needed. If users have already written to the new installation, switching disks alone loses those changes; plan a compatible export/sync first. Database schema upgrades may prevent a simple reverse restore.</p>
-<p>Keep the original disk and protected backups until the new system has passed its own backup-and-restore check.</p></div>
+<p>Keep the original disk and protected backups until the new system has passed its own backup-and-restore check.</p>
+<h2 id="after-the-cutover">After the cutover<a class="headerlink" href="#after-the-cutover" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>The migrated services are working.</strong> <a href="../automated_backup_strategies/#backup-restoration-procedures">Run a restore test for the new system's backups</a> before retiring the old disk.</li>
+<li><strong>An update reports a missing signing key.</strong> <a href="../raspberry_pi_apt_no_pubkey/">Identify the failing APT repository and its keyring</a> before restoring any third-party repository settings.</li>
+</ul></div>
 
 
 

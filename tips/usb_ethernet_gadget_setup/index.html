@@ -9578,18 +9578,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#faq" class="md-nav__link">
+  <a href="#related-guides" class="md-nav__link">
     <span class="md-ellipsis">
-      FAQ
+      Related Guides
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-guides" class="md-nav__link">
+  <a href="#faq" class="md-nav__link">
     <span class="md-ellipsis">
-      Related Guides
+      FAQ
     </span>
   </a>
   
@@ -12631,6 +12631,12 @@
 <a id="__codelineno-21-6" name="__codelineno-21-6"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">192</span>.168.7.2
 </code></pre></div></td></tr></table></div>
 <p>Use the Pi's actual verified USB address for <code>--bind</code> and the client target if you chose a different subnet. Binding limits which local address the server listens on; stop it after the test. Do not publish a single throughput value without the cable type, Pi model, host controller, and test duration.</p>
+<h2 id="related-guides">Related Guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>The host detects the adapter but the link stays down.</strong> <a href="../raspberry_pi_usb_gadget_no_carrier/">Diagnose USB Gadget no carrier</a> on both ends before changing IP addresses.</li>
+<li><strong>SSH works and you also need serial or another USB function.</strong> <a href="../creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs/">Plan a composite ConfigFS gadget</a> using the controller already in use by Ethernet.</li>
+<li><strong>You want to compare USB modes before changing the setup.</strong> <a href="../raspberry_pi_usb_gadget_mode_comparison/#choose-the-gadget-function">Choose between Ethernet, serial, HID, and mass storage</a>.</li>
+</ul>
 <h2 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">¶</a></h2>
 <h3 id="can-one-cable-provide-both-power-and-ssh">Can one cable provide both power and SSH?<a class="headerlink" href="#can-one-cable-provide-both-power-and-ssh" title="Permanent link">¶</a></h3>
 <p>Some Pi Zero-family setups work with a capable host port and a proper data cable. Power demands and host port limits vary by model and connected devices. Use an officially documented power arrangement, and do not assume a laptop port is sufficient for a Pi 4.</p>
@@ -12638,14 +12644,6 @@
 <p>Yes, but use ConfigFS to build a composite gadget rather than loading several legacy gadget modules independently.</p>
 <h3 id="why-is-the-interface-name-different-on-every-host">Why is the interface name different on every host?<a class="headerlink" href="#why-is-the-interface-name-different-on-every-host" title="Permanent link">¶</a></h3>
 <p>Predictable network naming may derive the name from the gadget MAC address. Identify the new interface with NetworkManager or <code>ip link</code> instead of assuming <code>usb0</code>.</p>
-<h2 id="related-guides">Related Guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
-<ul>
-<li><a href="../raspberry_pi_usb_gadget_mode_comparison/">Compare USB Gadget modes</a></li>
-<li><a href="../creating_a_usb_composite_multi-function_gadget_on_raspberry_pi_using_configfs/">Create a USB Composite Multi-Function Gadget</a></li>
-<li><a href="../how_to_turn_your_raspberry_pi_into_a_usb_hid_keyboard_or_mouse/">Turn Raspberry Pi into a USB HID Keyboard or Mouse</a></li>
-<li><a href="../how_to_build_a_usb_midi_device_with_raspberry_pi/">Build a USB MIDI Device</a></li>
-<li><a href="../raspberry_pi_headless_setup_complete_guide__remote_setup_made_easy/">Raspberry Pi Headless Setup Guide</a></li>
-</ul>
 <h2 id="verification-scope">Verification scope<a class="headerlink" href="#verification-scope" title="Permanent link">¶</a></h2>
 <p>On 27 October 2026, read-only inspection of the site's Raspberry Pi 4B running Raspberry Pi OS based on Debian 13 (kernel <code>6.18.50+rpt-rpi-v8</code>) found NetworkManager 1.52.1 and no registered UDC in its then-current configuration. NetworkManager's offline profile generation accepted the example properties on that Pi and on the Linux host; it did not create or activate a profile.</p>
 <p>On 28 October, the manual boot settings were enabled and the Pi was connected to the Linux host. One connection powered the Pi but produced no host USB device and the Pi reported <code>not attached</code>; with another cable, the host identified a Raspberry Pi USB Gadget and the Pi's UDC reported <code>configured</code>. The Pi reported <code>throttled=0x0</code> after that boot. This confirms enumeration on the tested connection, not the root cause of the first failure or sustained power stability. The Pi's <code>usb0</code> was initially down and NetworkManager reported it unmanaged; the host interface also initially had no carrier or IP.</p>

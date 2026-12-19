@@ -9534,18 +9534,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#faq" class="md-nav__link">
+  <a href="#related-guides" class="md-nav__link">
     <span class="md-ellipsis">
-      FAQ
+      Related guides
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-guides" class="md-nav__link">
+  <a href="#faq" class="md-nav__link">
     <span class="md-ellipsis">
-      Related guides
+      FAQ
     </span>
   </a>
   
@@ -12553,6 +12553,11 @@
 <p>The likely causes are concurrent writers, host caching, cable/power interruption, or exporting the wrong backing object. Restore the known-good image and redesign the ownership transition before trying again.</p>
 <h3 id="usb-ethernet-stopped-working">USB Ethernet stopped working<a class="headerlink" href="#usb-ethernet-stopped-working" title="Permanent link">¶</a></h3>
 <p>Only one gadget configuration may own the controller. Detach mass storage before enabling <code>rpi-usb-gadget</code>, and avoid configuring both automatically at boot.</p>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>The host and Pi both need access to the files.</strong> <a href="../usb_ethernet_gadget_setup/">Set up a USB Ethernet link</a> and transfer files over the link after detaching the exported image.</li>
+<li><strong>You want to choose a different USB function for the same port.</strong> <a href="../raspberry_pi_usb_gadget_mode_comparison/#choose-the-gadget-function">Compare USB Gadget modes</a> before changing the configuration.</li>
+</ul>
 <h2 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">¶</a></h2>
 <h3 id="can-the-host-and-pi-write-the-image-at-the-same-time">Can the host and Pi write the image at the same time?<a class="headerlink" href="#can-the-host-and-pi-write-the-image-at-the-same-time" title="Permanent link">¶</a></h3>
 <p>No. Standard FAT/ext filesystems do not coordinate two independent kernels writing the same block device. Use USB networking and a file-transfer protocol for simultaneous access.</p>
@@ -12561,16 +12566,7 @@
 <h3 id="can-i-export-a-physical-usb-drive-instead-of-a-file">Can I export a physical USB drive instead of a file?<a class="headerlink" href="#can-i-export-a-physical-usb-drive-instead-of-a-file" title="Permanent link">¶</a></h3>
 <p>Technically yes, but the exclusive-ownership rule remains and the consequence of a mistake is larger. Prove the workflow with a disposable file image first.</p>
 <h3 id="is-g_mass_storage-the-same-as-rpi-usb-gadget">Is <code>g_mass_storage</code> the same as <code>rpi-usb-gadget</code>?<a class="headerlink" href="#is-g_mass_storage-the-same-as-rpi-usb-gadget" title="Permanent link">¶</a></h3>
-<p>No. <code>g_mass_storage</code> exposes storage blocks. The current Raspberry Pi OS package focuses on USB Ethernet networking for SSH and optional host internet sharing.</p>
-<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
-<ul>
-<li><a href="../raspberry_pi_usb_gadget_mode_comparison/">Compare USB Gadget modes</a></li>
-<li><a href="../raspberry_pi_usb_gadget_mode_ssh_over_usb_trixie/">USB Gadget Mode: SSH over USB</a></li>
-<li><a href="../raspberry_pi_headless_networking_2026_hub/">Headless and networking guide 2026</a></li>
-<li><a href="../usb_ethernet_gadget_setup/">USB Ethernet Gadget setup</a></li>
-<li><a href="../../basic-operations/storage_management_for_raspberry_pi/">Storage management</a></li>
-<li><a href="../raspberry_pi_security_hardening_complete_guide/">Raspberry Pi security hardening</a></li>
-</ul></div>
+<p>No. <code>g_mass_storage</code> exposes storage blocks. The current Raspberry Pi OS package focuses on USB Ethernet networking for SSH and optional host internet sharing.</p></div>
 
 
 
