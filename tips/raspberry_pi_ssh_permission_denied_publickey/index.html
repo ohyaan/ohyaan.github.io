@@ -8854,6 +8854,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#follow-the-result-of-the-new-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      Follow the result of the new login
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12188,7 +12197,13 @@
 </code></pre></div></td></tr></table></div>
 <p>On a Pi 4B running Trixie, an isolated loopback SSH server rejected a different key. It also rejected the correct key when the temporary <code>authorized_keys</code> file was writable by other users. In that case the server logged <code>bad ownership or modes</code> and accepted the key again after the mode was restored to <code>600</code>.</p>
 <h2 id="verify-a-new-login">Verify a new login<a class="headerlink" href="#verify-a-new-login" title="Permanent link">¶</a></h2>
-<p>Repeat the explicit-key command from a new client terminal. Run <code>whoami</code> and <code>hostname</code> on the Pi to confirm the account and device. For further changes to authentication policy, use the <a href="../../security/access/ssh_access_and_recovery/">SSH access and recovery lesson</a>.</p></div>
+<p>Repeat the explicit-key command from a new client terminal. Run <code>whoami</code> and <code>hostname</code> on the Pi to confirm the account and device.</p>
+<h2 id="follow-the-result-of-the-new-login">Follow the result of the new login<a class="headerlink" href="#follow-the-result-of-the-new-login" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>The key works.</strong> <a href="../../security/access/ssh_access_and_recovery/#open-an-independent-connection-from-the-client">Test an independent connection and a recovery route</a> before changing the Pi's authentication policy.</li>
+<li><strong>The client now reports <code>Connection refused</code>.</strong> <a href="../raspberry_pi_ssh_connection_refused/">Check the destination address and SSH listener</a> before changing key permissions again.</li>
+<li><strong>The client reports a changed host key.</strong> <a href="../raspberry_pi_ssh_host_key_changed/">Verify the identity of the Pi and update the matching saved key</a>.</li>
+</ul></div>
 
 
 
