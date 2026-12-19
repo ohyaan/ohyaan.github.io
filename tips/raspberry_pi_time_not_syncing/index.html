@@ -10359,6 +10359,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#after-checking-the-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      After checking the clock
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12224,8 +12233,13 @@
 <a id="__codelineno-5-4" name="__codelineno-5-4"></a>date<span class="w"> </span>-u
 </code></pre></div></td></tr></table></div>
 <p>Look for the expected server, <code>NTPSynchronized=yes</code>, and correct UTC. If you need to undo the change, remove only the drop-in you created and restart the service again. <a href="https://www.freedesktop.org/software/systemd/man/latest/timesyncd.conf.html">systemd-timesyncd server settings</a></p>
-<p>If UTC is correct and an HTTPS request still fails, <a href="../raspberry_pi_curl_error_60/">check the server certificate's dates, hostname, and CA</a>.</p>
-<p>If the Pi needs accurate time before it can reach the network, check whether it has a battery-backed real-time clock. Pi 5 includes an RTC and has a connector for a backup battery. If the issue appeared during a package update, <a href="../raspberry_pi_apt_release_file_not_valid_yet/#retry-apt-and-check-the-failing-source">retry APT once the clock is correct</a>. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc">Raspberry Pi RTC documentation</a></p></div>
+<h2 id="after-checking-the-clock">After checking the clock<a class="headerlink" href="#after-checking-the-clock" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>UTC is correct but HTTPS still fails.</strong> <a href="../raspberry_pi_curl_error_60/">Check the certificate's dates, hostname, and CA trust</a>.</li>
+<li><strong>APT said a release file was not valid yet.</strong> <a href="../raspberry_pi_apt_release_file_not_valid_yet/#retry-apt-and-check-the-failing-source">Retry the update and identify the failing source</a> once the clock is synchronized.</li>
+<li><strong>The NTP server name still does not resolve.</strong> <a href="../../basic-operations/networking_setup_and_management_for_raspberry_pi/#dns-diagnostics">Check the active network profile and DNS path</a> before changing time settings again.</li>
+</ul>
+<p>If the Pi needs accurate time before it can reach the network, check whether it has a battery-backed real-time clock. Pi 5 includes an RTC and has a connector for a backup battery. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc">Raspberry Pi RTC documentation</a></p></div>
 
 
 

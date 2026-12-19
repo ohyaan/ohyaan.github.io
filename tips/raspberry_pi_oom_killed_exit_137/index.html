@@ -10918,6 +10918,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#follow-the-evidence-from-the-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Follow the evidence from the logs
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12214,7 +12223,13 @@
 </code></pre></div></td></tr></table></div>
 <p><code>OOMKilled=true</code> means Docker recorded an OOM kill for that container. <code>MemoryBytes</code> is its configured memory limit in bytes. A value of <code>0</code> means no explicit limit at the container level. Correlate the result with the host kernel log to see where the memory limit was reached. With <code>Exit=137 OOMKilled=false</code>, check the host logs and whether an operator or stop timeout forced the process to exit. <a href="https://docs.docker.com/engine/containers/resource_constraints/#memory">Docker memory limits</a>, <a href="https://docs.docker.com/reference/cli/docker/container/stop/">Docker stop timeout</a></p>
 <h2 id="change-the-setting-that-caused-the-kill">Change the setting that caused the kill<a class="headerlink" href="#change-the-setting-that-caused-the-kill" title="Permanent link">¶</a></h2>
-<p>For a group limit, reduce the workload first or revise the limit after checking the host's available memory. For whole-system pressure, compare memory and swap activity while running a smaller workload. For example, lower model size or context length for local AI, or lower the number of parallel workers for a build. <a href="../raspberry_pi_memory_pressure_zram_oom_benchmark/">Measure Raspberry Pi memory pressure</a></p></div>
+<p>For a group limit, reduce the workload first or revise the limit after checking the host's available memory. For whole-system pressure, compare memory and swap activity while running a smaller workload. For example, lower model size or context length for local AI, or lower the number of parallel workers for a build. <a href="../raspberry_pi_memory_pressure_zram_oom_benchmark/">Measure Raspberry Pi memory pressure</a></p>
+<h2 id="follow-the-evidence-from-the-logs">Follow the evidence from the logs<a class="headerlink" href="#follow-the-evidence-from-the-logs" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>A systemd unit reached its limit.</strong> <a href="../../security/isolation/service_resource_limits/">Check how the service's memory limits are applied</a> before changing its unit file.</li>
+<li><strong>Docker cannot apply the requested limit.</strong> <a href="../raspberry_pi_docker_no_memory_limit_support/">Check the host's memory controller and Docker's reported limit support</a>.</li>
+<li><strong>The whole Pi ran low on memory.</strong> <a href="../raspberry_pi_memory_pressure_zram_oom_benchmark/">Compare swap and memory pressure under the same workload</a> after reducing the workload or changing swap configuration.</li>
+</ul></div>
 
 
 
