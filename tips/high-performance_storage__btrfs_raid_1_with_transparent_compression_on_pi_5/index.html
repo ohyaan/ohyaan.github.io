@@ -10169,6 +10169,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#after-the-array-mounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      After the array mounts
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12287,7 +12296,12 @@ Run the Btrfs replace command to copy the data from the degraded virtual device 
 </p><div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>sudo<span class="w"> </span>btrfs<span class="w"> </span>subvolume<span class="w"> </span>snapshot<span class="w"> </span>/mnt/storage<span class="w"> </span>/mnt/storage/.snapshots/backup_2026_06_27
 </code></pre></div></td></tr></table></div>
 <p>To automate this, you can write a simple cron script or use tools like <strong>Snapper</strong> (<code>sudo apt install snapper</code>) to take hourly, daily, and weekly snapshots, allowing you to roll back files if you make accidental changes or suffer ransomware attacks.</p>
-<p>By adopting this Btrfs RAID 1 setup, your Raspberry Pi 5 storage server has robust hardware failure protection and maximum storage efficiency.</p></div>
+<h2 id="after-the-array-mounts">After the array mounts<a class="headerlink" href="#after-the-array-mounts" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>You need to verify recovery before storing important files.</strong> <a href="../../security/recovery/backup_restore_practice/">Restore a test file from an independent backup</a> and check its contents.</li>
+<li><strong>You want other computers to use the storage.</strong> <a href="../network_attached_storage__nas__setup_guide/#use-an-existing-usb-drive">Create a Samba share and prove where a client write lands</a>.</li>
+<li><strong>You are comparing compression settings.</strong> <a href="../raspberry_pi_benchmark_power_temperature_storage_network_ai/#storage">Repeat the same storage benchmark</a> with the same data and test settings.</li>
+</ul></div>
 
 
 

@@ -12261,9 +12261,12 @@ Change the <code>root=</code> parameter to point to your USB device, e.g., <code
 <li>Reinsert the SD card and boot the Raspberry Pi to try again</li>
 </ol>
 <h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">¶</a></h2>
-<p>Moving the root filesystem to external USB storage offers significant performance improvements and extends the life of your SD card. This configuration provides the reliability of USB storage for day-to-day operations while maintaining the simple bootloader on the SD card.</p>
 <p>Check whether the external drive and USB bridge support TRIM before enabling it. Keep backups and monitor storage errors after moving the root filesystem.</p>
-<p>Remember that different Raspberry Pi models have different USB capabilities—Raspberry Pi 4 and newer models with USB 3.0 ports will see the most substantial performance improvements when using high-speed external storage devices.</p></div>
+<ul>
+<li><strong>The Pi boots with both drives attached.</strong> <a href="../raspberry_pi_check_boot_drive/">Verify which drive provided the boot files and which holds the mounted root</a> before changing the SD card.</li>
+<li><strong>The Pi starts but the USB drive reports errors.</strong> <a href="../raspberry_pi_read_only_file_system/">Check the mount state and kernel log</a> before writing more data.</li>
+<li><strong>You moved root to improve startup or I/O.</strong> <a href="../raspberry_pi_benchmark_power_temperature_storage_network_ai/#storage">Repeat a storage test with the same workload</a> so you can compare the two drives.</li>
+</ul></div>
 
 
 
