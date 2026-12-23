@@ -11396,6 +11396,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#after-identifying-the-filesystem-that-is-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      After identifying the filesystem that is full
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -12179,7 +12188,13 @@
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo<span class="w"> </span>lsof<span class="w"> </span>-nP<span class="w"> </span>+aL1<span class="w"> </span>/
 </code></pre></div></td></tr></table></div>
 <p>Look for an entry with <code>NLINK</code> equal to zero and check its <code>COMMAND</code>, <code>PID</code> and <code>NAME</code>. A file can continue to use space until the last process holding it open closes it. For a service log, use the application's documented log-reopen action or restart the affected service when safe. Recheck <code>df -hT</code> on that mount afterward. <a href="https://github.com/lsof-org/lsof/blob/master/docs/manpage.md">lsof open-file selection</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">Linux unlink behavior</a></p>
-<p>In the isolated Pi test, <code>df</code> counted an 8 MiB file held open after unlinking. <code>du</code> showed zero bytes for that directory, and <code>lsof</code> identified the open file. The 8 MiB became available when the process closed it.</p></div>
+<p>In the isolated Pi test, <code>df</code> counted an 8 MiB file held open after unlinking. <code>du</code> showed zero bytes for that directory, and <code>lsof</code> identified the open file. The 8 MiB became available when the process closed it.</p>
+<h2 id="after-identifying-the-filesystem-that-is-full">After identifying the filesystem that is full<a class="headerlink" href="#after-identifying-the-filesystem-that-is-full" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>A log keeps growing on the root filesystem.</strong> <a href="../raspberry_pi_sd_card_wear_reduction_read_only_root_logs/">Check the system journal and persistent log writes</a> before changing what the system retains.</li>
+<li><strong>The data belongs on a larger disk.</strong> <a href="../mount_a_usb_drive_at_boot_on_raspberry_pi/">Set up a USB mount and verify where writes land</a> before moving application files.</li>
+<li><strong>The first symptom was an interrupted package update.</strong> <a href="../raspberry_pi_network_manager_update_failed/#4-recover-an-interrupted-package-operation">Check the package state after restoring enough space</a> before retrying the original update.</li>
+</ul></div>
 
 
 
